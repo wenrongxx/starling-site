@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Starling 简体中文汉化 · 社区版</title>
+<title>Starling 简体中文汉化 · 非官方</title>
 <meta name="description" content="Starling（Horizon）Minecraft Java 版安卓启动器的简体中文汉化版：全界面汉化、正版登录、缺字修复、下载源自动测速。">
 <meta property="og:title" content="Starling 简体中文汉化">
 <meta property="og:description" content="Minecraft Java 版安卓启动器的简体中文汉化版">
@@ -41,7 +41,7 @@
   nav a:hover{color:var(--text); text-decoration:none}
   @media(max-width:720px){ nav{display:none} }
 
-  .hero{padding:72px 0 40px; position:relative; overflow:hidden}
+  .hero{padding:72px 22px 40px; position:relative; overflow:hidden}
   .hero:before{
     content:""; position:absolute; inset:-30% -10% auto -10%; height:520px;
     background:radial-gradient(closest-side,rgba(124,92,255,.28),transparent 70%);
@@ -62,6 +62,8 @@
   .btn-ghost{border-color:var(--line); background:var(--panel); color:var(--text)}
   .btn-ghost:hover{background:var(--panel-2); text-decoration:none}
   .meta{margin-top:18px; font-size:13px; color:var(--muted); word-break:break-all}
+  .meta .size::before{content:"· "}
+  .meta .sha::before{content:"· "}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em;
     background:var(--panel-2); border:1px solid var(--line); padding:1px 6px; border-radius:6px}
 
@@ -104,6 +106,43 @@
   footer{border-top:1px solid var(--line); padding:34px 0 56px; color:var(--muted); font-size:13px}
   footer .wrap{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between}
   footer nav{display:flex; gap:16px; margin:0}
+
+  /* 手机：保留导航、按钮通栏、收紧间距 */
+  @media (max-width:640px){
+    html{-webkit-text-size-adjust:100%}
+    .wrap{padding:0 16px}
+    header .wrap{gap:10px; height:56px}
+    .brand{font-size:15px}
+    .logo{width:26px;height:26px;border-radius:8px;font-size:14px}
+    nav{display:flex !important; gap:14px; font-size:13px; overflow-x:auto;
+      -webkit-overflow-scrolling:touch; scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav a{white-space:nowrap}
+    nav a:nth-child(4){display:none} /* 常见问题 在手机上由页内跳转代替，省空间 */
+    .hero{padding:40px 16px 26px}
+    h1{font-size:30px; margin:16px 0 12px}
+    .lead{font-size:15px; line-height:1.7}
+    .cta{margin-top:24px}
+    .btn{width:100%; justify-content:center; padding:13px 18px}
+    .meta{font-size:12px; line-height:1.8}
+    .meta code{font-size:11px; word-break:break-all; overflow-wrap:anywhere}
+    .meta .apk, .meta .size, .meta .sha{display:block}
+    .meta .size::before{content:normal}
+    .meta .sha::before{content:normal}
+    .meta .size{margin-top:2px}
+    .meta .sha{margin-top:4px; opacity:.85}
+    section{padding:40px 0}
+    h2{font-size:20px}
+    .sub{font-size:14px; margin-bottom:20px}
+    .card{padding:16px}
+    .shot img{border-radius:0}
+    ol.steps li{padding:16px 16px 16px 54px}
+    ol.steps li:before{left:14px; top:14px; width:26px; height:26px; font-size:13px}
+    details{padding:12px 14px}
+    footer{padding:28px 0 44px}
+    footer .wrap{flex-direction:column; align-items:flex-start; gap:10px}
+    footer nav gap:14px;
+  }
 </style>
 </head>
 <body>
@@ -135,8 +174,8 @@
       <a class="btn btn-ghost" href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">查看源码与文档</a>
     </div>
     <p class="meta">
-      最新 APK：<code>starling-0.9.0-arm64-v8a-zh-cn-built-r28.apk</code> · 136.2 MiB ·
-      SHA-256 <code>27001684684db8560c6973caa17177227612f76658e5bb76ba9673cea642bb28</code>
+      <span class="apk">最新 APK：<code>starling-0.9.0-arm64-v8a-zh-cn-built-r24.apk</code></span><span class="size">136.2 MiB</span>
+      <span class="sha">SHA-256 <code>5c4dc62cfb05892ac4a6f78a568cd1048bbe2afe2c58fe48e396a84bad716fa1</code></span>
     </p>
     <p class="meta">
       最新更新：<strong>开房间支持 IPv6</strong> —— 双栈监听，朋友可用公网 IPv6 直连 ·
