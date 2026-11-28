@@ -1,1 +1,297 @@
-O:\WorkBuddy_WorkSpace\rust_zh_cn\_work\site\index.html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starling 简体中文汉化 · 非官方</title>
+<meta name="description" content="Starling（Horizon）Minecraft Java 版安卓启动器的简体中文汉化版：全界面汉化、正版登录、缺字修复、下载源自动测速。">
+<meta property="og:title" content="Starling 简体中文汉化">
+<meta property="og:description" content="Minecraft Java 版安卓启动器的简体中文汉化版">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://starling.wenrongxx.top/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/wenrongxx/starling-zh-cn@main/screenshots/01-video-settings.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b12'/%3E%3Cpath d='M18 16v32M46 16v32M18 32h28' stroke='%23a78bfa' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#08080d; --panel:#12121b; --panel-2:#171722; --line:#26263a;
+    --text:#eceaf7; --muted:#9b98b6; --accent:#a78bfa; --accent-2:#7c5cff;
+    --ok:#4ade80; --warn:#fbbf24;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 22px}
+  header{
+    position:sticky; top:0; z-index:20; backdrop-filter:blur(14px);
+    background:rgba(8,8,13,.78); border-bottom:1px solid var(--line);
+  }
+  header .wrap{display:flex; align-items:center; gap:18px; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#a78bfa,#5b3df5);
+    display:grid;place-items:center;color:#0b0b12;font-weight:900;font-size:16px}
+  nav{margin-left:auto; display:flex; gap:18px; font-size:14px; color:var(--muted)}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--text); text-decoration:none}
+  @media(max-width:720px){ nav{display:none} }
+
+  .hero{padding:72px 0 40px; position:relative; overflow:hidden}
+  .hero:before{
+    content:""; position:absolute; inset:-30% -10% auto -10%; height:520px;
+    background:radial-gradient(closest-side,rgba(124,92,255,.28),transparent 70%);
+    filter:blur(10px); pointer-events:none;
+  }
+  .pill{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted);
+    border:1px solid var(--line); background:var(--panel); padding:6px 12px; border-radius:999px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  h1{font-size:clamp(30px,5vw,52px); line-height:1.15; margin:20px 0 14px; letter-spacing:-.5px}
+  h1 em{font-style:normal; background:linear-gradient(100deg,#c4b5fd,#8b5cf6 60%,#6d28d9);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lead{font-size:17px; color:var(--muted); max-width:680px}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:14px;
+    font-weight:600; font-size:15px; border:1px solid transparent; transition:.18s}
+  .btn-primary{background:linear-gradient(135deg,#a78bfa,#6d3df5); color:#0a0a12}
+  .btn-primary:hover{filter:brightness(1.08); text-decoration:none; transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line); background:var(--panel); color:var(--text)}
+  .btn-ghost:hover{background:var(--panel-2); text-decoration:none}
+  .meta{margin-top:18px; font-size:13px; color:var(--muted); word-break:break-all}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em;
+    background:var(--panel-2); border:1px solid var(--line); padding:1px 6px; border-radius:6px}
+
+  section{padding:56px 0; border-top:1px solid rgba(38,38,58,.5)}
+  h2{font-size:24px; margin:0 0 8px}
+  .sub{color:var(--muted); margin:0 0 28px; font-size:15px}
+  .grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .card h3{margin:0 0 6px; font-size:16px}
+  .card p{margin:0; color:var(--muted); font-size:14px}
+  .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px;
+    background:rgba(167,139,250,.14); color:var(--accent); font-size:17px}
+
+  .shots{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .shot{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--panel)}
+  .shot img{display:block; width:100%; height:auto}
+  .shot figcaption{padding:10px 14px; font-size:13px; color:var(--muted)}
+
+  ol.steps{counter-reset:s; list-style:none; padding:0; margin:0; display:grid; gap:14px}
+  ol.steps li{counter-increment:s; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 20px 18px 62px; position:relative}
+  ol.steps li:before{content:counter(s); position:absolute; left:18px; top:16px; width:28px;height:28px;
+    border-radius:50%; background:rgba(167,139,250,.16); color:var(--accent);
+    display:grid; place-items:center; font-weight:700; font-size:14px}
+  ol.steps strong{display:block; margin-bottom:2px}
+  ol.steps span{color:var(--muted); font-size:14px}
+
+  details{background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:14px 18px; margin-bottom:10px}
+  details summary{cursor:pointer; font-weight:600; list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary:after{content:"＋"; float:right; color:var(--muted); font-weight:400}
+  details[open] summary:after{content:"－"}
+  details p{color:var(--muted); font-size:14px; margin:10px 0 0}
+
+  .notice{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--warn);
+    border-radius:12px; padding:16px 18px; color:var(--muted); font-size:14px}
+  .notice strong{color:var(--text)}
+
+  footer{border-top:1px solid var(--line); padding:34px 0 56px; color:var(--muted); font-size:13px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between}
+  footer nav{display:flex; gap:16px; margin:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="logo">H</span> Starling 中文版</div>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#shots">截图</a>
+      <a href="#install">安装</a>
+      <a href="#faq">常见问题</a>
+      <a href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="pill"><span class="dot"></span> Android · arm64-v8a · 持续更新</span>
+    <h1>让 Starling 说<em>中文</em></h1>
+    <p class="lead">
+      Starling（Horizon）是运行在安卓上的 Minecraft Java 版启动器与游戏。
+      这是它的<strong>非官方简体中文汉化版</strong>：启动器、设置向导、游戏内菜单全部中文化，
+      并修掉了中文相关的缺字、语言设置、下载源等一堆问题。
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">下载最新版</a>
+      <a class="btn btn-ghost" href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">查看源码与文档</a>
+    </div>
+    <p class="meta">
+      最新 APK：<code>starling-0.9.0-arm64-v8a-zh-cn-built-r23.apk</code> · 136.1 MiB ·
+      SHA-256 <code>89352a51e20fb58c0f29dd684c3923e1bbcf9c2ea03959964b7c8aa9e623b586</code>
+    </p>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>做了什么</h2>
+      <p class="sub">不是简单换几行字，是把中文相关的体验整条链都打通了。</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico">文</div>
+          <h3>全界面汉化</h3>
+          <p>开始游戏、模组、资源包、光影、已安装、设置、皮肤、账户、诊断，以及设置向导与游戏内简洁版设置。</p>
+        </div>
+        <div class="card">
+          <div class="ico">✓</div>
+          <h3>微软正版登录</h3>
+          <p>改用旧版 MSA 设备码流程，验证页自动带出代码；登录完成后浏览器不再报 invalid_request。</p>
+        </div>
+        <div class="card">
+          <div class="ico">A</div>
+          <h3>修掉整片缺字</h3>
+          <p>界面字形的图集区域扩容，并把运行时字形写回 CPU 副本，切出去再回来不再整片空白。</p>
+        </div>
+        <div class="card">
+          <div class="ico">↓</div>
+          <h3>下载源自动测速</h3>
+          <p>下载游戏文件前先测官方与国内镜像的速度，自动选更快的，也可以在设置里手动固定。</p>
+        </div>
+        <div class="card">
+          <div class="ico">语</div>
+          <h3>语言设置不再错位</h3>
+          <p>默认语言真正存成简体中文，语言列表不会再出现“界面是中文、选中的却是 English”。</p>
+        </div>
+        <div class="card">
+          <div class="ico">轻</div>
+          <h3>体积优化</h3>
+          <p>字体子集化 + 去掉重复的库，安装包从 233 MiB 降到 136 MiB，功能不变。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <div class="wrap">
+      <h2>截图</h2>
+      <p class="sub">界面取自 v0.9.0 汉化版，设备为 2400×1080 横屏。</p>
+      <div class="shots">
+        <figure class="shot">
+          <img src="https://cdn.jsdelivr.net/gh/wenrongxx/starling-zh-cn@main/screenshots/01-video-settings.webp" alt="视频设置" loading="lazy">
+          <figcaption>启动器 · 视频设置</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://cdn.jsdelivr.net/gh/wenrongxx/starling-zh-cn@main/screenshots/02-renderer.webp" alt="渲染模式" loading="lazy">
+          <figcaption>渲染后端选择</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://cdn.jsdelivr.net/gh/wenrongxx/starling-zh-cn@main/screenshots/03-diagnostics.webp" alt="诊断与日志" loading="lazy">
+          <figcaption>诊断与日志</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>安装</h2>
+      <p class="sub">适用于 arm64-v8a、Android 8 及以上。</p>
+      <ol class="steps">
+        <li>
+          <strong>下载 APK</strong>
+          <span>从 GitHub Releases 下载最新安装包，并按页面上的 SHA-256 校验一下（可选）。</span>
+        </li>
+        <li>
+          <strong>覆盖安装</strong>
+          <span>同一签名可直接覆盖升级并保留数据；换签名需先卸载，存档在 <code>Starling</code> 文件夹里不受影响。</span>
+        </li>
+        <li>
+          <strong>首次启动</strong>
+          <span>登录微软账号（或使用离线档案），等待下载约 670 MB 游戏文件；Java 运行时已经内置，无需另装。</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <p class="sub">遇到问题先看这里，仍然不行就到 GitHub 提 issue 并附上诊断包。</p>
+
+      <details>
+        <summary>和官方 Starling 能同时安装吗？</summary>
+        <p>可以。汉化版的包名是 <code>io.github.juanluci.horizonn</code>，官方 Starling 是
+        <code>io.github.juanluci.starling</code>，两者包名不同。注意它们共用手机里的
+        <code>Starling</code> 游戏目录（存档、选项），同时使用会互相影响。</p>
+      </details>
+
+      <details>
+        <summary>存档在哪里？卸载会丢吗？</summary>
+        <p>存档在手机存储的 <code>Starling</code> 文件夹（不是应用私有目录），卸载应用不会删除它；
+        重装后进入游戏即可看到原来的世界。</p>
+      </details>
+
+      <details>
+        <summary>下载很慢怎么办？</summary>
+        <p>下载源默认“自动测速”：下载前会分别测一下 Mojang 官方与国内镜像（BMCLAPI），选更快的那个。
+        也可以在 <code>设置 → 启动器设置 → Minecraft 下载源</code> 里手动固定。检查文件阶段还会逐个校验
+        已下载文件（约 670 MB），这一段耗时属正常。</p>
+      </details>
+
+      <details>
+        <summary>界面偶尔整片缺字？</summary>
+        <p>这是上游渲染层的已知问题，某些机型或时序下仍会复现（设置向导卡片页、切后台再回来）。
+        重启应用即可恢复；我们仍在继续修。</p>
+      </details>
+
+      <details>
+        <summary>有些字显示成方框？</summary>
+        <p>为了减小体积，字体只保留了 GB2312 常用字（6763 个汉字）加本项目用到的所有字符。
+        GB2312 之外的生僻字（多见于聊天或服务器消息）会显示成方框。</p>
+      </details>
+
+      <details>
+        <summary>这是官方版本吗？</summary>
+        <p>不是。这是社区汉化，与 Mojang、Microsoft、Starling 及 Horizon 项目都没有隶属关系。
+        代码沿用上游 MIT 许可；安装包里不含 Minecraft 游戏资源（首次启动时由应用自行下载）。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="legal">
+    <div class="wrap">
+      <h2>合规说明</h2>
+      <p class="sub">简版，完整内容见仓库里的 NOTICE.md 与 LICENSE。</p>
+      <div class="notice">
+        <p><strong>代码与汉化文本</strong>：MIT 许可证，上游版权归 Ludovic Marie 与 Horizon 贡献者，汉化部分归本项目的整理者。</p>
+        <p><strong>不随包分发</strong>：Minecraft 游戏 jar、assets 与 Mojang 官方贴图；首次启动时由应用从 Mojang 官方地址下载。</p>
+        <p><strong>随包附带的第三方组件</strong>：OpenJDK 25（GPLv2 + Classpath Exception，附许可证与源码地址）、
+        Noto Sans SC 与 Geist 字体（SIL OFL 1.1，附许可证全文）。</p>
+        <p><strong>非官方</strong>：本项目与 Mojang、Microsoft、Starling、Horizon 无隶属关系；“Minecraft” 是 Mojang 的商标。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Starling 简体中文汉化 · 非官方社区项目</span>
+    <nav>
+      <a href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/wenrongxx/starling-zh-cn/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/wenrongxx/starling-zh-cn/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE</a>
+      <a href="https://github.com/wenrongxx/starling-zh-cn/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
