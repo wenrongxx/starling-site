@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Starling 简体中文汉化 · 社区版</title>
+<title>Starling 简体中文汉化 · 非官方</title>
 <meta name="description" content="Starling（Horizon）Minecraft Java 版安卓启动器的简体中文汉化版：全界面汉化、正版登录、缺字修复、下载源自动测速。">
 <meta property="og:title" content="Starling 简体中文汉化">
 <meta property="og:description" content="Minecraft Java 版安卓启动器的简体中文汉化版">
@@ -135,8 +135,8 @@
       <a class="btn btn-ghost" href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">查看源码与文档</a>
     </div>
     <p class="meta">
-      最新 APK：<code>starling-0.9.0-arm64-v8a-zh-cn-built-r23.apk</code> · 136.1 MiB ·
-      SHA-256 <code>89352a51e20fb58c0f29dd684c3923e1bbcf9c2ea03959964b7c8aa9e623b586</code>
+      最新 APK：<code>starling-0.9.0-arm64-v8a-zh-cn-built-r24.apk</code> · 136.2 MiB ·
+      SHA-256 <code>5c4dc62cfb05892ac4a6f78a568cd1048bbe2afe2c58fe48e396a84bad716fa1</code>
     </p>
   </div>
 
@@ -174,6 +174,11 @@
           <div class="ico">轻</div>
           <h3>体积优化</h3>
           <p>字体子集化 + 去掉重复的库，安装包从 233 MiB 降到 136 MiB，功能不变。</p>
+        </div>
+        <div class="card">
+          <div class="ico">联</div>
+          <h3>开房间支持 IPv6</h3>
+          <p>「对局域网开放」改为双栈监听，朋友能用公网 IPv6 直连；系统不支持 IPv6 时自动回退到 IPv4。</p>
         </div>
       </div>
     </div>
@@ -248,14 +253,14 @@
 
       <details>
         <summary>界面偶尔整片缺字？</summary>
-        <p>这是已知的问题，某些机型或时序下仍会复现（设置向导卡片页、切后台再回来）。
+        <p>这是上游渲染层的已知问题，某些机型或时序下仍会复现（设置向导卡片页、切后台再回来）。
         重启应用即可恢复；我们仍在继续修。</p>
       </details>
 
       <details>
         <summary>有些字显示成方框？</summary>
         <p>为了减小体积，字体只保留了 GB2312 常用字（6763 个汉字）加本项目用到的所有字符。
-        所以 GB2312 之外的生僻字会显示成方框。</p>
+        GB2312 之外的生僻字（多见于聊天或服务器消息）会显示成方框。</p>
       </details>
 
       <details>
