@@ -7,6 +7,6 @@
   "size": "136.2 MiB",
   "sha256": "8458471a422daeddd6ff7df3ab897c9d591fdd9a99f8efca1726755e72a8f586",
   "page": "https://github.com/wenrongxx/starling-zh-cn/releases/tag/v0.9.0-zh-cn.16",
-  "notes": "开房间 IPv6 直连、启动器更新提示、中继设置",
-  "generated_at": "2026-11-29T09:30:00Z"
+  "notes": "Starling 0.9.0 简体中文汉化版（v0.9.0-zh-cn.16）  基于 Starling 0.9.0 / Horizon 26.3（MIT，https://github.com/starling-client/starling ）。  ## 这一版：启动器更新提示  以前发新版只能靠群里通知。现在启动器",
+  "generated_at": "2026-11-29T09:27:57Z"
 }
