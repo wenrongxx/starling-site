@@ -1,0 +1,77 @@
+name: Update version.json
+
+on:
+  schedule:
+    # 每 6 小时检查一次最新 Release（GitHub 的 cron 可能延迟，可接受）
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build version.json from the latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api repos/wenrongxx/starling-zh-cn/releases/latest > release.json
+
+          TAG=$(jq -r '.tag_name' release.json)                  # v0.9.0-zh-cn.16
+          BUILD=$(printf '%s' "$TAG" | sed -n 's/.*zh-cn\.\([0-9]\{1,\}\)$/\1/p')
+          if [ -z "$BUILD" ]; then
+            echo "tag $TAG has no zh-cn.N build number; leaving version.json alone"
+            exit 0
+          fi
+          VERSION=${TAG#v}
+
+          APK_NAME=$(jq -r '.assets[] | select(.name | endswith(".apk")) | .name' release.json | head -n1)
+          APK_SIZE=$(jq -r '.assets[] | select(.name | endswith(".apk")) | .size' release.json | head -n1)
+          APK_URL=$(jq -r '.assets[] | select(.name | endswith(".apk")) | .browser_download_url' release.json | head -n1)
+          SUMS_URL=$(jq -r '.assets[] | select(.name == "SHA256SUMS.txt") | .browser_download_url' release.json | head -n1)
+
+          SHA256=""
+          if [ -n "$SUMS_URL" ] && [ "$SUMS_URL" != "null" ]; then
+            SHA256=$(curl -fsSL "$SUMS_URL" | awk '{print $1}' | head -n1)
+          fi
+          if [ -z "$SHA256" ]; then
+            echo "no SHA256SUMS.txt asset; keeping the existing hash"
+            SHA256=$(jq -r '.sha256 // ""' version.json 2>/dev/null || true)
+          fi
+
+          SIZE=$(awk -v b="$APK_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
+          NOTES=$(jq -r '.body' release.json | sed -n '1,40p' | tr '\n' ' ' | sed 's/"//g' | cut -c1-160)
+
+          jq -n \
+            --argjson build "$BUILD" \
+            --arg version "$VERSION" \
+            --arg tag "$TAG" \
+            --arg apk_name "$APK_NAME" \
+            --arg apk_url "$APK_URL" \
+            --arg size "$SIZE" \
+            --arg sha256 "$SHA256" \
+            --arg page "$(jq -r '.html_url' release.json)" \
+            --arg notes "$NOTES" \
+            --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{build: $build, version: $version, tag: $tag, apk_name: $apk_name,
+              apk_url: $apk_url, size: $size, sha256: $sha256, page: $page,
+              notes: $notes, generated_at: $generated_at}' > version.json.new
+          mv version.json.new version.json
+          cat version.json
+
+      - name: Commit when it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet version.json; then
+            echo "unchanged"
+            exit 0
+          fi
+          git add version.json
+          git commit -m "chore: version.json from the latest release"
+          git push
