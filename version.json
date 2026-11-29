@@ -1,12 +1,12 @@
 {
   "build": 19,
   "version": "0.9.0-zh-cn.19",
-  "tag": "v0.9.0-zh-cn.19（测试）",
-  "apk_name": "starling-0.9.0-arm64-v8a-zh-cn-built-r35.apk",
-  "apk_url": "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.18/starling-0.9.0-arm64-v8a-zh-cn-built-r35.apk",
+  "tag": "v0.9.0-zh-cn.19",
+  "apk_name": "starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk",
+  "apk_url": "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.19/starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk",
   "size": "136.2 MiB",
-  "sha256": "51e416508d2a94ac9f3344ac9314b8e58d49e786654d5871a330e3c5bf18226d",
-  "page": "https://github.com/wenrongxx/starling-zh-cn/releases/tag/v0.9.0-zh-cn.18",
-  "notes": "更新提示测试：点「更新」会真的下载并安装 v18",
-  "generated_at": "2026-11-29T11:00:00Z"
+  "sha256": "ed55682b55a5b03397e9fc83cd24509bd8acd5a4f1207a28941c1268b68426f6",
+  "page": "https://github.com/wenrongxx/starling-zh-cn/releases/tag/v0.9.0-zh-cn.19",
+  "notes": "这一版：更新提示中文化 + 换行修复",
+  "generated_at": "2026-11-29T11:17:28Z"
 }
