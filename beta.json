@@ -1,16 +1,16 @@
 {
-  "build": 21,
-  "version": "0.9.0-zh-cn.20-beta.2",
-  "tag": "v0.9.0-zh-cn.20-beta.2",
+  "build": 51,
+  "version": "0.9.0-zh-cn.20-beta.32",
+  "tag": "v0.9.0-zh-cn.20-beta.32",
   "apk_name": "starling-beta-0.9.0-arm64-v8a.apk",
-  "apk_url": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.2/starling-beta-0.9.0-arm64-v8a.apk",
+  "apk_url": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.32/starling-beta-0.9.0-arm64-v8a.apk",
   "size": "110.9 MiB",
-  "sha256": "4bda46155ce4f728e73412baa8e952758c29dad48b20fd1ede5a0bcf278c635e",
-  "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.0-zh-cn.20-beta.2",
+  "sha256": "6649d0f2bf1727e40e70e37a9bf4c990d6bef3baea52f47ff5f2ba5c58898899",
+  "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.0-zh-cn.20-beta.32",
   "apk_urls": [
     "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a.apk",
-    "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.2/starling-beta-0.9.0-arm64-v8a.apk"
+    "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.32/starling-beta-0.9.0-arm64-v8a.apk"
   ],
   "notes": "这一版：内置陶瓦联机（测试）",
-  "generated_at": "2026-12-01T10:41:15Z"
+  "generated_at": "2026-12-01T15:30:00Z"
 }
