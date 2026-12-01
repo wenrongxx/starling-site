@@ -7,6 +7,10 @@
   "size": "136.2 MiB",
   "sha256": "ed55682b55a5b03397e9fc83cd24509bd8acd5a4f1207a28941c1268b68426f6",
   "page": "https://github.com/wenrongxx/starling-zh-cn/releases/tag/v0.9.0-zh-cn.19",
+  "apk_urls": [
+    "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk",
+    "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.19/starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk"
+  ],
   "notes": "这一版：更新提示中文化 + 换行修复",
-  "generated_at": "2026-12-01T02:03:18Z"
+  "generated_at": "2026-12-01T10:41:14Z"
 }
