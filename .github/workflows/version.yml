@@ -51,6 +51,7 @@ jobs:
           BULLETS=$(jq -r '[.body | split("\n")[] | select(startswith("- "))][0:3] | map(sub("^- "; "")) | join(" · ")' release.json)
           NOTES="$HEAD"
           if [ -n "$BULLETS" ]; then NOTES="$HEAD — $BULLETS"; fi
+          NOTES=$(printf '%s' "$NOTES" | tr -d '`' | sed 's/\*\*//g')
           if [ -z "$NOTES" ]; then
             NOTES=$(jq -r '.body' release.json | grep -v '^$' | head -n1 | cut -c1-80)
           fi
@@ -105,6 +106,7 @@ jobs:
           BULLETS=$(jq -r '[.body | split("\n")[] | select(startswith("- "))][0:3] | map(sub("^- "; "")) | join(" · ")' beta.json)
           NOTES="$HEAD"
           if [ -n "$BULLETS" ]; then NOTES="$HEAD — $BULLETS"; fi
+          NOTES=$(printf '%s' "$NOTES" | tr -d '`' | sed 's/\*\*//g')
           jq -n \
             --argjson build "$BUILD" \
             --arg version "$(printf '%s' "$TAG" | sed 's/^v//')" \
