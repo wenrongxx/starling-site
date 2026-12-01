@@ -61,7 +61,7 @@ jobs:
             --arg size "$SIZE" \
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' release.json)" \
-            --arg apk_urls "[\"R2BASE/$APK_NAME\", \"$APK_URL\"]" \
+            --arg apk_urls "[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]" \
             --arg notes "$NOTES" \
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{build: $build, version: $version, tag: $tag, apk_name: $apk_name,
