@@ -20,6 +20,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          R2BASE="https://dl.starling.wenrongxx.top"
           gh api repos/wenrongxx/starling-zh-cn/releases/latest > release.json
 
           TAG=$(jq -r '.tag_name' release.json)                  # v0.9.0-zh-cn.16
@@ -60,11 +61,13 @@ jobs:
             --arg size "$SIZE" \
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' release.json)" \
+            --arg apk_urls "[\"R2BASE/$APK_NAME\", \"$APK_URL\"]" \
             --arg notes "$NOTES" \
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{build: $build, version: $version, tag: $tag, apk_name: $apk_name,
               apk_url: $apk_url, size: $size, sha256: $sha256, page: $page,
-              notes: $notes, generated_at: $generated_at}' > version.json.new
+              apk_urls: ($apk_urls | fromjson), notes: $notes,
+              generated_at: $generated_at}' > version.json.new
           mv version.json.new version.json
           cat version.json
 
@@ -108,7 +111,8 @@ jobs:
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{build: $build, version: $version, tag: $tag, apk_name: $apk_name,
               apk_url: $apk_url, size: $size, sha256: $sha256, page: $page,
-              notes: $notes, generated_at: $generated_at}' > beta-out.json
+              apk_urls: ($apk_urls | fromjson), notes: $notes,
+              generated_at: $generated_at}' > beta-out.json
           mv beta-out.json beta.json
           cat beta.json
 
