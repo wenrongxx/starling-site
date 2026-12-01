@@ -182,6 +182,14 @@
       <span id="latest-notes">开房间支持 IPv6、启动器更新提示</span> ·
       <a id="latest-link" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">更新说明 →</a>
     </p>
+
+    <p class="meta" id="beta-row" hidden>
+      <span>测试版：<strong id="beta-version">—</strong></span>
+      <span class="size" id="beta-size">—</span>
+      <span class="sha">SHA-256 <code id="beta-sha">—</code></span>
+      <a class="btn btn-ghost" id="beta-download" href="#" target="_blank" rel="noopener">下载测试版</a>
+      <span id="beta-hint" style="opacity:.7">（与正式版并存，独立包名与数据目录）</span>
+    </p>
   </div>
 
   <section id="features">
@@ -376,6 +384,28 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
       }
       ghost.href = urls[1];
     }
+  })
+  .catch(function () {});
+
+  // 测试版：beta.json 由站点工作流从 starling-zh-cn-beta 的最新 Release 生成。
+  fetch('./beta.json?t=' + Date.now(), { cache: 'no-store' })
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (b) {
+    if (!b || !b.tag) return;
+    var row = document.getElementById('beta-row');
+    var set = function (id, text) {
+      var el = document.getElementById(id);
+      if (el && text) el.textContent = text;
+    };
+    set('beta-version', b.version || b.tag);
+    set('beta-size', b.size);
+    set('beta-sha', b.sha256);
+    var urls = Array.isArray(b.apk_urls) && b.apk_urls.length
+      ? b.apk_urls
+      : (b.apk_url ? [b.apk_url] : []);
+    var btn = document.getElementById('beta-download');
+    if (btn && urls.length) btn.href = urls[0];
+    if (row) row.hidden = false;
   })
   .catch(function () {});
 </script>
