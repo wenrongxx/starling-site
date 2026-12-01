@@ -389,8 +389,6 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
       : (v.apk_url ? [v.apk_url] : []);
     var btn = document.getElementById('download-btn');
     if (btn && urls.length) btn.href = urls[0];
-      ghost.href = urls[1];
-    }
   })
   .catch(function () {});
 
