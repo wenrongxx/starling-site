@@ -54,6 +54,11 @@
   h1 em{font-style:normal; background:linear-gradient(100deg,#c4b5fd,#8b5cf6 60%,#6d28d9);
     -webkit-background-clip:text; background-clip:text; color:transparent}
   .lead{font-size:17px; color:var(--muted); max-width:680px}
+  .versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:22px}
+  .ver-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .ver-card h3{margin:0 0 6px;font-size:1.05rem}
+  .ver-card .ver{color:var(--accent);font-weight:700}
+  .ver-notes{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.5}
   .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
   .btn{display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:14px;
     font-weight:600; font-size:15px; border:1px solid transparent; transition:.18s}
@@ -173,23 +178,36 @@
       <a class="btn btn-primary" id="download-btn" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">下载最新版</a>
       <a class="btn btn-ghost" href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">查看源码与文档</a>
     </div>
-    <p class="meta">
-      <span class="apk">最新 APK：<code id="apk-name">starling-0.9.0-arm64-v8a-zh-cn-built-r32.apk</code></span><span class="size" id="apk-size">136.2 MiB</span>
-      <span class="sha">SHA-256 <code id="apk-sha">8458471a422daeddd6ff7df3ab897c9d591fdd9a99f8efca1726755e72a8f586</code></span>
-    </p>
-    <p class="meta">
-      最新版本：<strong id="latest-version">v0.9.0-zh-cn.16</strong>
-      <span id="latest-notes">开房间支持 IPv6、启动器更新提示</span> ·
-      <a id="latest-link" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">更新说明 →</a>
-    </p>
+    <div class="versions">
+      <div class="ver-card">
+        <h3>正式版 <span class="ver" id="latest-version">v0.9.0-zh-cn.19</span></h3>
+        <p class="ver-notes" id="latest-notes">稳定可用，推荐日常使用</p>
+        <p class="meta">
+          <span class="apk">APK：<code id="apk-name">starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk</code></span>
+          <span class="size" id="apk-size">136.2 MiB</span>
+        </p>
+        <p class="meta"><span class="sha">SHA-256 <code id="apk-sha">—</code></span></p>
+        <p class="meta">
+          <a class="btn btn-primary" id="download-btn" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">下载正式版</a>
+          <a class="btn btn-ghost" id="latest-link" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">更新说明</a>
+        </p>
+      </div>
 
-    <p class="meta" id="beta-row" hidden>
-      <span>测试版：<strong id="beta-version">—</strong></span>
-      <span class="size" id="beta-size">—</span>
-      <span class="sha">SHA-256 <code id="beta-sha">—</code></span>
-      <a class="btn btn-ghost" id="beta-download" href="#" target="_blank" rel="noopener">下载测试版</a>
-      <span id="beta-hint" style="opacity:.7">（与正式版并存，独立包名与数据目录）</span>
-    </p>
+      <div class="ver-card" id="beta-card" hidden>
+        <h3>测试版 <span class="ver" id="beta-version">—</span></h3>
+        <p class="ver-notes" id="beta-notes">—</p>
+        <p class="meta">
+          <span class="apk">APK：<code id="beta-name">—</code></span>
+          <span class="size" id="beta-size">—</span>
+        </p>
+        <p class="meta"><span class="sha">SHA-256 <code id="beta-sha">—</code></span></p>
+        <p class="meta">
+          <a class="btn btn-primary" id="beta-download" href="#" target="_blank" rel="noopener">下载测试版</a>
+          <a class="btn btn-ghost" id="beta-link" href="https://github.com/wenrongxx/starling-zh-cn-beta/releases/latest" target="_blank" rel="noopener">更新说明</a>
+        </p>
+        <p class="meta"><span style="opacity:.7">与正式版并存：独立包名、独立数据目录，更新走测试通道</span></p>
+      </div>
+    </div>
   </div>
 
   <section id="features">
@@ -392,14 +410,18 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
   .then(function (r) { return r.ok ? r.json() : null; })
   .then(function (b) {
     if (!b || !b.tag) return;
-    var row = document.getElementById('beta-row');
+    var row = document.getElementById('beta-card');
     var set = function (id, text) {
       var el = document.getElementById(id);
       if (el && text) el.textContent = text;
     };
     set('beta-version', b.version || b.tag);
+    set('beta-name', b.apk_name);
     set('beta-size', b.size);
     set('beta-sha', b.sha256);
+    set('beta-notes', b.notes);
+    var blink = document.getElementById('beta-link');
+    if (blink && b.tag) blink.href = 'https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/' + b.tag;
     var urls = Array.isArray(b.apk_urls) && b.apk_urls.length
       ? b.apk_urls
       : (b.apk_url ? [b.apk_url] : []);
