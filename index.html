@@ -356,8 +356,26 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
     set('latest-notes', v.notes);
     var link = document.getElementById('latest-link');
     if (link && v.tag) link.href = 'https://github.com/wenrongxx/starling-zh-cn/releases/tag/' + v.tag;
+    // 主下载走 R2（国内快），GitHub 作为备援；两者都带同一个 sha256。
+    var urls = Array.isArray(v.apk_urls) && v.apk_urls.length
+      ? v.apk_urls
+      : (v.apk_url ? [v.apk_url] : []);
     var btn = document.getElementById('download-btn');
-    if (btn && v.apk_url) btn.href = v.apk_url;
+    if (btn && urls.length) btn.href = urls[0];
+    if (urls.length > 1) {
+      var ghost = document.getElementById('download-mirror');
+      if (!ghost) {
+        ghost = document.createElement('a');
+        ghost.id = 'download-mirror';
+        ghost.className = 'btn btn-ghost';
+        ghost.target = '_blank';
+        ghost.rel = 'noopener';
+        ghost.textContent = 'GitHub 备用下载';
+        var cta = document.querySelector('.cta');
+        if (cta) cta.appendChild(ghost);
+      }
+      ghost.href = urls[1];
+    }
   })
   .catch(function () {});
 </script>
