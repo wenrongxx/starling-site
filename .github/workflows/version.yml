@@ -47,7 +47,10 @@ jobs:
 
           SIZE=$(awk -v b="$APK_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
           # 说明：Release 正文里第一个 `## ` 小标题（去掉井号），没有就取第一行。
-          NOTES=$(jq -r '.body' release.json | sed -n 's/^## //p' | head -n1)
+          HEAD=$(jq -r '.body' release.json | sed -n 's/^## //p' | head -n1)
+          BULLETS=$(jq -r '[.body | split("\n")[] | select(startswith("- "))][0:3] | map(sub("^- "; "")) | join(" · ")' release.json)
+          NOTES="$HEAD"
+          if [ -n "$BULLETS" ]; then NOTES="$HEAD — $BULLETS"; fi
           if [ -z "$NOTES" ]; then
             NOTES=$(jq -r '.body' release.json | grep -v '^$' | head -n1 | cut -c1-80)
           fi
@@ -98,7 +101,10 @@ jobs:
             SHA256=$(curl -fsSL "$SUMS_URL" | awk '{print $1}' | head -n1)
           fi
           SIZE=$(awk -v b="$APK_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
-          NOTES=$(jq -r '.body' beta.json | sed -n 's/^## //p' | head -n1)
+          HEAD=$(jq -r '.body' beta.json | sed -n 's/^## //p' | head -n1)
+          BULLETS=$(jq -r '[.body | split("\n")[] | select(startswith("- "))][0:3] | map(sub("^- "; "")) | join(" · ")' beta.json)
+          NOTES="$HEAD"
+          if [ -n "$BULLETS" ]; then NOTES="$HEAD — $BULLETS"; fi
           jq -n \
             --argjson build "$BUILD" \
             --arg version "$(printf '%s' "$TAG" | sed 's/^v//')" \
