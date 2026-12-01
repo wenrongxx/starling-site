@@ -11,6 +11,6 @@
     "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk",
     "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.19/starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk"
   ],
-  "notes": "这一版：更新提示中文化 + 换行修复",
-  "generated_at": "2026-12-01T15:48:03Z"
+  "notes": "这一版：更新提示中文化 + 换行修复 — 标题画面的更新弹窗全部中文：标题、正文、按钮（更新 / 明天 / 不了、取消、安装 / 稍后、重试 / 稍后）； · **正文改为按字符换行**：中文和很长的网址都不会再顶出卡片（上次失败信息挤成一条的问题）； · 失败信息里的网络原因也折成中文：连接超时、连接被拒绝、域名解析失败、连接被中断、",
+  "generated_at": "2026-12-01T15:59:02Z"
 }
