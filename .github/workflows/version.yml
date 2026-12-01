@@ -76,6 +76,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          R2BASE="https://dl.starling.wenrongxx.top"
           if ! gh api repos/wenrongxx/starling-zh-cn-beta/releases/latest > beta.json 2>/dev/null; then
             echo "no beta release yet"
             exit 0
@@ -107,6 +108,7 @@ jobs:
             --arg size "$SIZE" \
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' beta.json)" \
+            --arg apk_urls "[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]" \
             --arg notes "$NOTES" \
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{build: $build, version: $version, tag: $tag, apk_name: $apk_name,
