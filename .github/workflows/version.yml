@@ -31,9 +31,9 @@ jobs:
           fi
           VERSION=${TAG#v}
 
-          APK_NAME=$(jq -r '.assets[] | select(.name | endswith(".apk")) | .name' release.json | head -n1)
-          APK_SIZE=$(jq -r '.assets[] | select(.name | endswith(".apk")) | .size' release.json | head -n1)
-          APK_URL=$(jq -r '.assets[] | select(.name | endswith(".apk")) | .browser_download_url' release.json | head -n1)
+          APK_NAME=$(jq -r '.assets[] | select(.name | endswith(".apk")) | select(.name | test("update") | not) | .name' release.json | head -n1)
+          APK_SIZE=$(jq -r '.assets[] | select(.name | endswith(".apk")) | select(.name | test("update") | not) | .size' release.json | head -n1)
+          APK_URL=$(jq -r '.assets[] | select(.name | endswith(".apk")) | select(.name | test("update") | not) | .browser_download_url' release.json | head -n1)
           UPDATE_NAME=$(jq -r '.assets[].name | select(test("update")) | select(endswith(".apk"))' release.json | head -n1)
           UPDATE_URL=""
           if [ -n "$UPDATE_NAME" ] && [ "$UPDATE_NAME" != "null" ]; then UPDATE_URL="$R2BASE/$UPDATE_NAME"; fi
@@ -97,9 +97,9 @@ jobs:
           fi
           BASE=$(jq -r '.build' version.json)
           BUILD=$((BASE + BUILD))
-          APK_NAME=$(jq -r '.assets[] | select(.name | endswith(".apk")) | .name' beta.json | head -n1)
-          APK_SIZE=$(jq -r '.assets[] | select(.name | endswith(".apk")) | .size' beta.json | head -n1)
-          APK_URL=$(jq -r '.assets[] | select(.name | endswith(".apk")) | .browser_download_url' beta.json | head -n1)
+          APK_NAME=$(jq -r '.assets[] | select(.name | endswith(".apk")) | select(.name | test("update") | not) | .name' beta.json | head -n1)
+          APK_SIZE=$(jq -r '.assets[] | select(.name | endswith(".apk")) | select(.name | test("update") | not) | .size' beta.json | head -n1)
+          APK_URL=$(jq -r '.assets[] | select(.name | endswith(".apk")) | select(.name | test("update") | not) | .browser_download_url' beta.json | head -n1)
           UPDATE_NAME=$(jq -r '.assets[].name | select(test("update")) | select(endswith(".apk"))' beta.json | head -n1)
           UPDATE_URL=""
           if [ -n "$UPDATE_NAME" ] && [ "$UPDATE_NAME" != "null" ]; then UPDATE_URL="$R2BASE/$UPDATE_NAME"; fi
