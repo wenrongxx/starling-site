@@ -184,6 +184,11 @@
           <span class="size" id="apk-size">136.2 MiB</span>
         </p>
         <p class="meta"><span class="sha">SHA-256 <code id="apk-sha">—</code></span></p>
+
+        <p class="meta" id="stable-update" hidden>
+          <a class="btn btn-ghost" id="update-download" href="#" target="_blank" rel="noopener">下载更新包</a>
+          <span style="opacity:.75" id="update-hint">已装过本版？更新包不含内置 JRE，体积更小（覆盖安装即可）</span>
+        </p>
         <p class="meta">
           <a class="btn btn-primary" id="download-btn" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">下载正式版</a>
           <a class="btn btn-ghost" id="latest-link" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">更新说明</a>
@@ -377,6 +382,12 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
       if (el && value) el.textContent = value;
     };
     set('apk-name', v.apk_name);
+    if (v.apk_update_url) {
+      var upd = document.getElementById('stable-update');
+      var updBtn = document.getElementById('update-download');
+      if (updBtn) updBtn.href = v.apk_update_url;
+      if (upd) upd.hidden = false;
+    }
     set('apk-size', v.size);
     set('apk-sha', v.sha256);
     set('latest-version', v.tag);
