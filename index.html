@@ -227,6 +227,11 @@
           <a class="btn btn-ghost" id="beta-link" href="https://github.com/wenrongxx/starling-zh-cn-beta/releases/latest" target="_blank" rel="noopener">更新说明</a>
         </div>
 
+        <div class="update-box" id="beta-update" hidden>
+          <a class="btn btn-update" id="beta-update-download" href="#" target="_blank" rel="noopener">⬇ 只下更新包（74.6 MiB）</a>
+          <span class="update-tip">不含内置 JRE · 覆盖安装即可</span>
+        </div>
+
         <p class="update-line">与正式版并存：独立包名、独立数据目录，更新只走测试通道。</p>
       </div>
     </div>
@@ -450,6 +455,12 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
       : (b.apk_url ? [b.apk_url] : []);
     var btn = document.getElementById('beta-download');
     if (btn && urls.length) btn.href = urls[0];
+    if (b.apk_update_url) {
+      var bUpd = document.getElementById('beta-update');
+      var bUpdBtn = document.getElementById('beta-update-download');
+      if (bUpdBtn) bUpdBtn.href = b.apk_update_url;
+      if (bUpd) bUpd.hidden = false;
+    }
     if (row) row.hidden = false;
   })
   .catch(function () {});
