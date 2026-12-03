@@ -1,17 +1,17 @@
 {
-  "build": 19,
-  "version": "0.9.0-zh-cn.19",
-  "tag": "v0.9.0-zh-cn.19",
-  "apk_name": "starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk",
-  "apk_url": "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.19/starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk",
-  "size": "136.2 MiB",
-  "sha256": "ed55682b55a5b03397e9fc83cd24509bd8acd5a4f1207a28941c1268b68426f6",
-  "page": "https://github.com/wenrongxx/starling-zh-cn/releases/tag/v0.9.0-zh-cn.19",
+  "build": 20,
+  "version": "0.9.0-zh-cn.20",
+  "tag": "v0.9.0-zh-cn.20",
+  "apk_name": "starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk",
+  "apk_url": "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.20/starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk",
+  "size": "110.9 MiB",
+  "sha256": "c37466fc6d9ccf04e83888af57e7711e9482fea16418b47897dff3fadd47975f",
+  "page": "https://github.com/wenrongxx/starling-zh-cn/releases/tag/v0.9.0-zh-cn.20",
   "apk_urls": [
-    "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk",
-    "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.19/starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk"
+    "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk",
+    "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.20/starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk"
   ],
-  "apk_update_url": "",
-  "notes": "这一版：更新提示中文化 + 换行修复 — 标题画面的更新弹窗全部中文：标题、正文、按钮（更新 / 明天 / 不了、取消、安装 / 稍后、重试 / 稍后）； · 正文改为按字符换行：中文和很长的网址都不会再顶出卡片（上次失败信息挤成一条的问题）； · 失败信息里的网络原因也折成中文：连接超时、连接被拒绝、域名解析失败、连接被中断、",
-  "generated_at": "2026-12-03T10:32:23Z"
+  "apk_update_url": "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-update-r37.apk",
+  "notes": "这一版：内置陶瓦联机 + 源码构建 — 游戏内「Starling 控制中心」新增 联机 页签：当前状态、房间号输入框、加入房间、创建房间、复制房间号、停止联机； · 创建房间：先在游戏里「对局域网开放」，再点创建，即得到房间号（形如 U/XXXX-XXXX-XXXX-XXXX）； · 加入房间：把朋友给的房间号填进输入框，点「加入这个房间」；",
+  "generated_at": "2026-12-03T10:41:27Z"
 }
