@@ -177,17 +177,19 @@
 
     <div class="versions">
       <div class="ver-card">
-        <h3>正式版 <span class="ver" id="latest-version">v0.9.0-zh-cn.19</span></h3>
+        <h3>正式版 <span class="ver" id="latest-version">v0.9.0-zh-cn.20</span></h3>
         <p class="ver-notes" id="latest-notes">稳定可用，推荐日常使用</p>
         <p class="meta">
-          <span class="apk">APK：<code id="apk-name">starling-0.9.0-arm64-v8a-zh-cn-built-r36.apk</code></span>
-          <span class="size" id="apk-size">136.2 MiB</span>
+          <span class="apk">APK：<code id="apk-name">starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk</code></span>
+          <span class="size" id="apk-size">110.9 MiB</span>
         </p>
-        <p class="meta"><span class="sha">SHA-256 <code id="apk-sha">—</code></span></p>
+        <p class="meta"><span class="sha">SHA-256 <code id="apk-sha">c37466fc6d9ccf04e83888af57e7711e9482fea16418b47897dff3fadd47975f</code></span></p>
 
         <p class="meta" id="stable-update" hidden>
-          <a class="btn btn-ghost" id="update-download" href="#" target="_blank" rel="noopener">下载更新包</a>
-          <span style="opacity:.75" id="update-hint">已装过本版？更新包不含内置 JRE，体积更小（覆盖安装即可）</span>
+          <a class="btn btn-ghost" id="update-download" href="#" target="_blank" rel="noopener">下载更新包（78.3 MiB）</a>
+        </p>
+        <p class="meta" id="stable-update-hint" hidden style="margin-top:6px">
+          <span style="opacity:.7">已装过本版？更新包不含内置 JRE，覆盖安装即可。</span>
         </p>
         <p class="meta">
           <a class="btn btn-primary" id="download-btn" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">下载正式版</a>
@@ -384,9 +386,11 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
     set('apk-name', v.apk_name);
     if (v.apk_update_url) {
       var upd = document.getElementById('stable-update');
+      var updHint = document.getElementById('stable-update-hint');
       var updBtn = document.getElementById('update-download');
       if (updBtn) updBtn.href = v.apk_update_url;
       if (upd) upd.hidden = false;
+      if (updHint) updHint.hidden = false;
     }
     set('apk-size', v.size);
     set('apk-sha', v.sha256);
