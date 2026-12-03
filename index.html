@@ -67,6 +67,13 @@
   .update-line{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
   .update-line a{color:var(--accent);text-decoration:none}
   .update-line a:hover{text-decoration:underline}
+  .update-box{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);
+    display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .btn-update{border:1px solid var(--accent);color:var(--accent);
+    background:rgba(167,139,250,.10);padding:9px 16px;border-radius:12px;
+    font-size:13px;font-weight:600;text-decoration:none}
+  .btn-update:hover{background:rgba(167,139,250,.20);text-decoration:none;transform:translateY(-1px)}
+  .update-tip{font-size:12px;color:var(--muted)}
   .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
   .btn{display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:14px;
     font-weight:600; font-size:15px; border:1px solid transparent; transition:.18s}
@@ -199,10 +206,10 @@
           <a class="btn btn-ghost" id="latest-link" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">更新说明</a>
         </div>
 
-        <p class="update-line" id="stable-update" hidden>
-          已装过本版？可只下更新包（78.3 MiB，不含内置 JRE，覆盖安装即可）：
-          <a id="update-download" href="#" target="_blank" rel="noopener">下载更新包</a>
-        </p>
+        <div class="update-box" id="stable-update" hidden>
+          <a class="btn btn-update" id="update-download" href="#" target="_blank" rel="noopener">⬇ 只下更新包（78.3 MiB）</a>
+          <span class="update-tip">不含内置 JRE · 覆盖安装即可</span>
+        </div>
       </div>
 
       <div class="ver-card" id="beta-card" hidden>
