@@ -20,6 +20,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          UPDATE_NAME=$(jq -r '.assets[].name | select(test("update")) | select(endswith(".apk"))' release.json | head -n1)
+          UPDATE_URL=""
+          if [ -n "$UPDATE_NAME" ] && [ "$UPDATE_NAME" != "null" ]; then UPDATE_URL="$R2BASE/$UPDATE_NAME"; fi
           R2BASE="https://dl.starling.wenrongxx.top"
           gh api repos/wenrongxx/starling-zh-cn/releases/latest > release.json
 
@@ -65,12 +68,13 @@ jobs:
             --arg size "$SIZE" \
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' release.json)" \
+            --arg apk_update_url "$UPDATE_URL" \
             --arg apk_urls "[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]" \
             --arg notes "$NOTES" \
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{build: $build, version: $version, tag: $tag, apk_name: $apk_name,
               apk_url: $apk_url, size: $size, sha256: $sha256, page: $page,
-              apk_urls: ($apk_urls | fromjson), notes: $notes,
+              apk_urls: ($apk_urls | fromjson), apk_update_url: $apk_update_url, notes: $notes,
               generated_at: $generated_at}' > version.json.new
           mv version.json.new version.json
           cat version.json
@@ -80,6 +84,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          UPDATE_NAME=$(jq -r '.assets[].name | select(test("update")) | select(endswith(".apk"))' beta.json | head -n1)
+          UPDATE_URL=""
+          if [ -n "$UPDATE_NAME" ] && [ "$UPDATE_NAME" != "null" ]; then UPDATE_URL="$R2BASE/$UPDATE_NAME"; fi
           R2BASE="https://dl.starling.wenrongxx.top"
           if ! gh api repos/wenrongxx/starling-zh-cn-beta/releases/latest > beta.json 2>/dev/null; then
             echo "no beta release yet"
@@ -116,12 +123,13 @@ jobs:
             --arg size "$SIZE" \
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' beta.json)" \
+            --arg apk_update_url "$UPDATE_URL" \
             --arg apk_urls "[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]" \
             --arg notes "$NOTES" \
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{build: $build, version: $version, tag: $tag, apk_name: $apk_name,
               apk_url: $apk_url, size: $size, sha256: $sha256, page: $page,
-              apk_urls: ($apk_urls | fromjson), notes: $notes,
+              apk_urls: ($apk_urls | fromjson), apk_update_url: $apk_update_url, notes: $notes,
               generated_at: $generated_at}' > beta-out.json
           mv beta-out.json beta.json
           cat beta.json
