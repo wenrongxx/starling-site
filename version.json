@@ -13,5 +13,5 @@
   ],
   "apk_update_url": "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-update-r37.apk",
   "notes": "这一版：内置陶瓦联机 + 源码构建 — 游戏内「Starling 控制中心」新增 联机 页签：当前状态、房间号输入框、加入房间、创建房间、复制房间号、停止联机； · 创建房间：先在游戏里「对局域网开放」，再点创建，即得到房间号（形如 U/XXXX-XXXX-XXXX-XXXX）； · 加入房间：把朋友给的房间号填进输入框，点「加入这个房间」；",
-  "generated_at": "2026-12-10T03:01:34Z"
+  "generated_at": "2026-12-10T22:43:16Z"
 }
