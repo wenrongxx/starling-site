@@ -425,7 +425,8 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
       ? v.apk_urls
       : (v.apk_url ? [v.apk_url] : []);
     var btn = document.getElementById('download-btn');
-    if (btn && urls.length) btn.href = urls[0];
+    // 主下载永远是完整包（含内置 JRE）：apk_url，而不是 apk_urls[0]（那里可能是更新包）。
+    if (btn && (v.apk_url || urls.length)) btn.href = v.apk_url || urls[0];
   })
   .catch(function () {});
 
@@ -454,7 +455,8 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
       ? b.apk_urls
       : (b.apk_url ? [b.apk_url] : []);
     var btn = document.getElementById('beta-download');
-    if (btn && urls.length) btn.href = urls[0];
+    // 同上：测试版主按钮给完整包，更新包只走下面的「只下更新包」。
+    if (btn && (b.apk_url || urls.length)) btn.href = b.apk_url || urls[0];
     if (b.apk_update_url) {
       var bUpd = document.getElementById('beta-update');
       var bUpdBtn = document.getElementById('beta-update-download');
