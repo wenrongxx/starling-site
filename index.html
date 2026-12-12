@@ -414,8 +414,8 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
       if (updBtn) updBtn.href = v.apk_update_url;
       if (upd) upd.hidden = false;
     }
-    set('apk-size', v.size);
-    set('apk-sha', v.sha256);
+    set('apk-size', v.apk_full_size || v.size);
+    set('apk-sha', v.apk_full_sha256 || v.sha256);
     set('latest-version', v.tag);
     set('latest-notes', v.notes);
     var link = document.getElementById('latest-link');
@@ -445,8 +445,8 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
     };
     set('beta-version', b.version || b.tag);
     set('beta-name', b.apk_name);
-    set('beta-size', b.size);
-    set('beta-sha', b.sha256);
+    set('beta-size', b.apk_full_size || b.size);
+    set('beta-sha', b.apk_full_sha256 || b.sha256);
     set('beta-notes', b.notes);
     var blink = document.getElementById('beta-link');
     if (blink && b.tag) blink.href = 'https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/' + b.tag;

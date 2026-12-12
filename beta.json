@@ -17,5 +17,5 @@
   "apk_update_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b35-update.apk",
   "apk_update_sha256": "c9b60dbec52809e3e723f18237443bfed5da62bcc77e5586b7564248e3414009",
   "apk_update_size": "74.6 MiB",
-  "notes": "Starling 0.9.0 简体中文汉化版 · 测试版（v0.9.0-zh-cn.20-beta.35）"
+  "notes": "beta.34 与 beta.35 的全部改动 — LittleSkin 登录与皮肤（启动器/大厅/首次设置、地址可自定义、启动器头像与服务器内材质）；修复重试跳微软、账户切换竞态、导入按钮点不动、Bedrock 触控贴图拉不到、直接进入游戏开关无效；更新下载改为多源逐个尝试 + 各自哈希校验，某个源拿到缓存旧文件会自动换源；新增 apk_full_sha256/apk_full_size，旧版本（beta.33 及更早）也能直接更新到本版"
 }
