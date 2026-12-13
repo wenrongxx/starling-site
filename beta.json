@@ -12,6 +12,6 @@
     "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.35/starling-beta-0.9.0-arm64-v8a.apk"
   ],
   "apk_update_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-update.apk",
-  "notes": "beta.34 主要更新：新增 LittleSkin（Yggdrasil）账号登录，启动器、游戏内账户页与首次设置三处都能登录，皮肤站地址可自行填写；皮肤按皮肤站下发的材质解析，启动器头像、大厅角色预览与服务器内自己/他人的材质都生效；联机加入请求改为发往皮肤站自己的 sessionserver；修复登录失败后点「重试/返回」会跳微软登录、账户切换后界面与实际账号不一致、首次设置里「来自电脑的文件」按钮点不动、Bedrock 触控贴图下载失败导致界面变丑、「直接进入游戏」开关关掉仍会直接进游戏。beta.35 小更新：更新下载改为多源逐个尝试并各自校验哈希，某个源拿到旧文件会自动换源，旧版本（beta.33 及更早）也能直接更新到本版。",
+  "notes": "beta.34：LittleSkin 登录（启动器/大厅/首次设置）、皮肤与联机；修复重试跳微软、账户切换、导入按钮、Bedrock 贴图、直接进游戏。beta.35：更新下载多源回退，旧版可直接更新。",
   "generated_at": "2026-12-13T04:26:33Z"
 }
