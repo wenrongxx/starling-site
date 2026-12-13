@@ -12,6 +12,6 @@
     "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.35/starling-beta-0.9.0-arm64-v8a.apk"
   ],
   "apk_update_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-update.apk",
-  "notes": "",
-  "generated_at": "2026-12-13T08:55:39Z"
+  "notes": "beta.34：LittleSkin 登录（启动器 / 大厅 / 首次设置）、皮肤与联机；修复重试跳微软、账户切换、导入按钮、Bedrock 贴图、直接进入游戏 — beta.35：更新下载多源回退，旧版可直接更新",
+  "generated_at": "2026-12-13T08:58:18Z"
 }
