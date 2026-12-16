@@ -49,6 +49,14 @@ jobs:
           fi
 
           SIZE=$(awk -v b="$APK_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
+          # 更新包（不含 JRE）自己的哈希/大小：与完整包不同，新客户端用它校验。
+          UPDATE_SHA256=""
+          UPDATE_SIZE=""
+          if [ -n "$UPDATE_NAME" ] && [ "$UPDATE_NAME" != "null" ]; then
+            UPDATE_SHA256=$(curl -fsSL "$SUMS_URL" | awk -v n="$UPDATE_NAME" '$2 == n { print $1 }' | head -n1)
+            UPDATE_SIZE=$(jq -r --arg n "$UPDATE_NAME" '.assets[] | select(.name == $n) | .size' release.json | head -n1)
+            UPDATE_SIZE=$(awk -v b="$UPDATE_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
+          fi
           # 说明：Release 正文里第一个 `## ` 小标题（去掉井号），没有就取第一行。
           HEAD=$(jq -r '.body' release.json | sed -n 's/^## //p' | head -n1)
           BULLETS=$(jq -r '[.body | split("\n")[] | select(startswith("- "))][0:3] | map(sub("^- "; "")) | join(" · ")' release.json)
@@ -69,13 +77,19 @@ jobs:
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' release.json)" \
             --arg apk_update_url "$UPDATE_URL" \
+            --arg apk_update_sha256 "$UPDATE_SHA256" \
+            --arg apk_update_size "$UPDATE_SIZE" \
+            --arg apk_full_sha256 "$SHA256" \
+            --arg apk_full_size "$SIZE" \
             --arg apk_urls "[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]" \
             --arg notes "$NOTES" \
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{build: $build, version: $version, tag: $tag, apk_name: $apk_name,
               apk_url: $apk_url, size: $size, sha256: $sha256, page: $page,
-              apk_urls: ($apk_urls | fromjson), apk_update_url: $apk_update_url, notes: $notes,
-              generated_at: $generated_at}' > version.json.new
+              apk_urls: ($apk_urls | fromjson), apk_update_url: $apk_update_url,
+              apk_update_sha256: $apk_update_sha256, apk_update_size: $apk_update_size,
+              apk_full_sha256: $apk_full_sha256, apk_full_size: $apk_full_size,
+              notes: $notes, generated_at: $generated_at}' > version.json.new
           mv version.json.new version.json
           cat version.json
 
@@ -109,6 +123,13 @@ jobs:
             SHA256=$(curl -fsSL "$SUMS_URL" | awk '{print $1}' | head -n1)
           fi
           SIZE=$(awk -v b="$APK_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
+          UPDATE_SHA256=""
+          UPDATE_SIZE=""
+          if [ -n "$UPDATE_NAME" ] && [ "$UPDATE_NAME" != "null" ] && [ -n "$SUMS_URL" ] && [ "$SUMS_URL" != "null" ]; then
+            UPDATE_SHA256=$(curl -fsSL "$SUMS_URL" | awk -v n="$UPDATE_NAME" '$2 == n { print $1 }' | head -n1)
+            UPDATE_SIZE=$(jq -r --arg n "$UPDATE_NAME" '.assets[] | select(.name == $n) | .size' beta.json | head -n1)
+            UPDATE_SIZE=$(awk -v b="$UPDATE_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
+          fi
           HEAD=$(jq -r '.body' beta.json | sed -n 's/^## //p' | head -n1)
           BULLETS=$(jq -r '[.body | split("\n")[] | select(startswith("- "))][0:3] | map(sub("^- "; "")) | join(" · ")' beta.json)
           NOTES="$HEAD"
@@ -124,13 +145,19 @@ jobs:
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' beta.json)" \
             --arg apk_update_url "$UPDATE_URL" \
+            --arg apk_update_sha256 "$UPDATE_SHA256" \
+            --arg apk_update_size "$UPDATE_SIZE" \
+            --arg apk_full_sha256 "$SHA256" \
+            --arg apk_full_size "$SIZE" \
             --arg apk_urls "[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]" \
             --arg notes "$NOTES" \
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{build: $build, version: $version, tag: $tag, apk_name: $apk_name,
               apk_url: $apk_url, size: $size, sha256: $sha256, page: $page,
-              apk_urls: ($apk_urls | fromjson), apk_update_url: $apk_update_url, notes: $notes,
-              generated_at: $generated_at}' > beta-out.json
+              apk_urls: ($apk_urls | fromjson), apk_update_url: $apk_update_url,
+              apk_update_sha256: $apk_update_sha256, apk_update_size: $apk_update_size,
+              apk_full_sha256: $apk_full_sha256, apk_full_size: $apk_full_size,
+              notes: $notes, generated_at: $generated_at}' > beta-out.json
           mv beta-out.json beta.json
           cat beta.json
 
