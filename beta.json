@@ -8,6 +8,7 @@
   "sha256": "c9b60dbec52809e3e723f18237443bfed5da62bcc77e5586b7564248e3414009",
   "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.0-zh-cn.20-beta.35",
   "apk_urls": [
+    "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b35-update.apk",
     "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b35.apk",
     "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.35/starling-beta-0.9.0-arm64-v8a-b35.apk"
   ],
@@ -17,5 +18,5 @@
   "apk_full_sha256": "1b5a020648e55c22db61c53db0ac47e708690b39974e6d2e3732c5b9ac7ce738",
   "apk_full_size": "110.9 MiB",
   "notes": "beta.34：LittleSkin 登录（启动器 / 大厅 / 首次设置）、皮肤与联机；修复重试跳微软、账户切换、导入按钮、Bedrock 贴图、直接进入游戏 — beta.35：更新下载多源回退，旧版可直接更新",
-  "generated_at": "2026-12-16T12:01:59Z"
+  "generated_at": "2026-12-16T12:09:50Z"
 }
