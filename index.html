@@ -395,6 +395,11 @@
 <script>
 // 版本号、APK 名、大小、SHA-256 与下载链接都由 version.json 决定（该文件由仓库的
 // GitHub Actions 在每次发版后自动生成），页面本身不用再手改。
+  // 主下载地址：apk_urls 里第一个不是更新包的地址（即 R2 完整包）。
+  var pick = function (list, update) {
+    return (Array.isArray(list) ? list : []).find(function (u) { return u !== update; }) || '';
+  };
+
 fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
   .then(function (r) { return r.ok ? r.json() : null; })
   .then(function (v) {
@@ -427,9 +432,6 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
     var btn = document.getElementById('download-btn');
     // 主下载永远是完整包（含内置 JRE）：apk_url，而不是 apk_urls[0]（那里可能是更新包）。
     // 主下载优先 R2（apk_urls 中第一个不是更新包的地址）；apk_url 是 GitHub，仅作兜底。
-    var pick = function (list, update) {
-      return (Array.isArray(list) ? list : []).find(function (u) { return u !== update; }) || '';
-    };
     var main = pick(v.apk_urls, v.apk_update_url) || v.apk_url || (urls[0] || '');
     if (btn && main) btn.href = main;
   })
