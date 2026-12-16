@@ -72,7 +72,7 @@ jobs:
             --arg version "$VERSION" \
             --arg tag "$TAG" \
             --arg apk_name "$APK_NAME" \
-            --arg apk_url "$APK_URL" \
+            --arg apk_url "$R2BASE/$APK_NAME" \
             --arg size "$SIZE" \
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' release.json)" \
@@ -140,7 +140,7 @@ jobs:
             --arg version "$(printf '%s' "$TAG" | sed 's/^v//')" \
             --arg tag "$TAG" \
             --arg apk_name "$APK_NAME" \
-            --arg apk_url "$APK_URL" \
+            --arg apk_url "$R2BASE/$APK_NAME" \
             --arg size "$SIZE" \
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' beta.json)" \
