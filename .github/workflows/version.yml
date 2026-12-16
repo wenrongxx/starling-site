@@ -48,7 +48,9 @@ jobs:
             SHA256=$(jq -r '.sha256 // ""' version.json 2>/dev/null || true)
           fi
 
+          FULL_SHA="$SHA256"
           SIZE=$(awk -v b="$APK_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
+          FULL_SIZE="$SIZE"
           # 更新包（不含 JRE）自己的哈希/大小：与完整包不同，新客户端用它校验。
           UPDATE_SHA256=""
           UPDATE_SIZE=""
@@ -56,6 +58,12 @@ jobs:
             UPDATE_SHA256=$(curl -fsSL "$SUMS_URL" | awk -v n="$UPDATE_NAME" '$2 == n { print $1 }' | head -n1)
             UPDATE_SIZE=$(jq -r --arg n "$UPDATE_NAME" '.assets[] | select(.name == $n) | .size' release.json | head -n1)
             UPDATE_SIZE=$(awk -v b="$UPDATE_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
+          fi
+          APK_URL_SELECT="$R2BASE/$APK_NAME"
+          if [ -n "$UPDATE_SHA256" ]; then
+            APK_URL_SELECT="$UPDATE_URL"
+            SHA256="$UPDATE_SHA256"
+            SIZE="$UPDATE_SIZE"
           fi
           # 说明：Release 正文里第一个 `## ` 小标题（去掉井号），没有就取第一行。
           HEAD=$(jq -r '.body' release.json | sed -n 's/^## //p' | head -n1)
@@ -72,15 +80,15 @@ jobs:
             --arg version "$VERSION" \
             --arg tag "$TAG" \
             --arg apk_name "$APK_NAME" \
-            --arg apk_url "$R2BASE/$APK_NAME" \
+            --arg apk_url "$APK_URL_SELECT" \
             --arg size "$SIZE" \
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' release.json)" \
             --arg apk_update_url "$UPDATE_URL" \
             --arg apk_update_sha256 "$UPDATE_SHA256" \
             --arg apk_update_size "$UPDATE_SIZE" \
-            --arg apk_full_sha256 "$SHA256" \
-            --arg apk_full_size "$SIZE" \
+            --arg apk_full_sha256 "$FULL_SHA" \
+            --arg apk_full_size "$FULL_SIZE" \
             --arg apk_urls "[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]" \
             --arg notes "$NOTES" \
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
@@ -122,13 +130,22 @@ jobs:
           if [ -n "$SUMS_URL" ] && [ "$SUMS_URL" != "null" ]; then
             SHA256=$(curl -fsSL "$SUMS_URL" | awk '{print $1}' | head -n1)
           fi
+          FULL_SHA="$SHA256"
           SIZE=$(awk -v b="$APK_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
+          FULL_SIZE="$SIZE"
           UPDATE_SHA256=""
           UPDATE_SIZE=""
           if [ -n "$UPDATE_NAME" ] && [ "$UPDATE_NAME" != "null" ] && [ -n "$SUMS_URL" ] && [ "$SUMS_URL" != "null" ]; then
             UPDATE_SHA256=$(curl -fsSL "$SUMS_URL" | awk -v n="$UPDATE_NAME" '$2 == n { print $1 }' | head -n1)
             UPDATE_SIZE=$(jq -r --arg n "$UPDATE_NAME" '.assets[] | select(.name == $n) | .size' beta.json | head -n1)
             UPDATE_SIZE=$(awk -v b="$UPDATE_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
+          fi
+          # 旧客户端按 apk_url 下载、用 sha256/size 判断：有更新包就让它们指向更新包。
+          APK_URL_SELECT="$R2BASE/$APK_NAME"
+          if [ -n "$UPDATE_SHA256" ]; then
+            APK_URL_SELECT="$UPDATE_URL"
+            SHA256="$UPDATE_SHA256"
+            SIZE="$UPDATE_SIZE"
           fi
           HEAD=$(jq -r '.body' beta.json | sed -n 's/^## //p' | head -n1)
           BULLETS=$(jq -r '[.body | split("\n")[] | select(startswith("- "))][0:3] | map(sub("^- "; "")) | join(" · ")' beta.json)
@@ -140,15 +157,15 @@ jobs:
             --arg version "$(printf '%s' "$TAG" | sed 's/^v//')" \
             --arg tag "$TAG" \
             --arg apk_name "$APK_NAME" \
-            --arg apk_url "$R2BASE/$APK_NAME" \
+            --arg apk_url "$APK_URL_SELECT" \
             --arg size "$SIZE" \
             --arg sha256 "$SHA256" \
             --arg page "$(jq -r '.html_url' beta.json)" \
             --arg apk_update_url "$UPDATE_URL" \
             --arg apk_update_sha256 "$UPDATE_SHA256" \
             --arg apk_update_size "$UPDATE_SIZE" \
-            --arg apk_full_sha256 "$SHA256" \
-            --arg apk_full_size "$SIZE" \
+            --arg apk_full_sha256 "$FULL_SHA" \
+            --arg apk_full_size "$FULL_SIZE" \
             --arg apk_urls "[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]" \
             --arg notes "$NOTES" \
             --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
