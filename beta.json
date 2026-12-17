@@ -18,5 +18,5 @@
   "apk_full_sha256": "1b5a020648e55c22db61c53db0ac47e708690b39974e6d2e3732c5b9ac7ce738",
   "apk_full_size": "110.9 MiB",
   "notes": "beta.34：LittleSkin 登录（启动器 / 大厅 / 首次设置）、皮肤与联机；修复重试跳微软、账户切换、导入按钮、Bedrock 贴图、直接进入游戏 — beta.35：更新下载多源回退，旧版可直接更新",
-  "generated_at": "2026-12-17T05:52:10Z"
+  "generated_at": "2026-12-17T13:04:27Z"
 }
