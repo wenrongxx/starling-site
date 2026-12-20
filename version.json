@@ -1,22 +1,22 @@
 {
-  "build": 20,
-  "version": "0.9.0-zh-cn.20",
-  "tag": "v0.9.0-zh-cn.20",
-  "apk_name": "starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk",
-  "apk_url": "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-update-r37.apk",
-  "size": "78.3 MiB",
-  "sha256": "fde91491d437e7e17836ba73eb86f259b8169776f89065f53488b6f37ee0b3b2",
-  "page": "https://github.com/wenrongxx/starling-zh-cn/releases/tag/v0.9.0-zh-cn.20",
+  "build": 21,
+  "version": "0.9.0-zh-cn.21",
+  "tag": "v0.9.0-zh-cn.21",
+  "apk_name": "starling-0.9.0-arm64-v8a-zh-cn-built-r38.apk",
+  "apk_url": "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-update-r38.apk",
+  "size": "74.6 MiB",
+  "sha256": "5185209ef333347d75afdbc1af39d9d0aa990def64a9248491d6b4599cd79c58",
+  "page": "https://github.com/wenrongxx/starling-zh-cn/releases/tag/v0.9.0-zh-cn.21",
   "apk_urls": [
-    "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-update-r37.apk",
-    "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk",
-    "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.20/starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk"
+    "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-update-r38.apk",
+    "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-built-r38.apk",
+    "https://github.com/wenrongxx/starling-zh-cn/releases/download/v0.9.0-zh-cn.21/starling-0.9.0-arm64-v8a-zh-cn-built-r38.apk"
   ],
-  "apk_update_url": "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-update-r37.apk",
-  "apk_update_sha256": "fde91491d437e7e17836ba73eb86f259b8169776f89065f53488b6f37ee0b3b2",
-  "apk_update_size": "78.3 MiB",
-  "apk_full_sha256": "c37466fc6d9ccf04e83888af57e7711e9482fea16418b47897dff3fadd47975f",
+  "apk_update_url": "https://dl.starling.wenrongxx.top/starling-0.9.0-arm64-v8a-zh-cn-update-r38.apk",
+  "apk_update_sha256": "5185209ef333347d75afdbc1af39d9d0aa990def64a9248491d6b4599cd79c58",
+  "apk_update_size": "74.6 MiB",
+  "apk_full_sha256": "3f750e3301c233b0ceeba6c29afaea783161d101e343d801244ce69cbb1389ad",
   "apk_full_size": "110.9 MiB",
-  "notes": "这一版：内置陶瓦联机 + 源码构建 — 游戏内「Starling 控制中心」新增 联机 页签：当前状态、房间号输入框、加入房间、创建房间、复制房间号、停止联机； · 创建房间：先在游戏里「对局域网开放」，再点创建，即得到房间号（形如 U/XXXX-XXXX-XXXX-XXXX）； · 加入房间：把朋友给的房间号填进输入框，点「加入这个房间」；",
-  "generated_at": "2026-12-20T12:16:17Z"
+  "notes": "LittleSkin 登录与皮肤、触控设置中文化、更新链路修复 — LittleSkin 账号登录：启动器、游戏内大厅、首次设置三处，皮肤站地址可自定义；启动器头像、大厅预览与服务器内材质都按皮肤站解析 · 触控操作页与按键绑定页全部中文化（控制方案取值、举盾方式、攻击指示器方位、自定义布局） · 更新下载改为多源回退；修复基岩版触控贴图，账户切换自动选中，「直接进入游戏」开关，模组浏览器缓存图不再进相册",
+  "generated_at": "2026-12-20T12:35:46Z"
 }
