@@ -2,21 +2,21 @@
   "build": 56,
   "version": "0.9.0-zh-cn.20-beta.36",
   "tag": "v0.9.0-zh-cn.20-beta.36",
-  "apk_name": "starling-beta-0.9.0-arm64-v8a-b36.apk",
-  "apk_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36-update-fix.apk",
+  "apk_name": "starling-beta-0.9.0-arm64-v8a-b36r2.apk",
+  "apk_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36r2-update.apk",
   "size": "74.6 MiB",
-  "sha256": "dd7c0eb4aa60d08d01687a8051fe6ccbac98a9172489d98a0f81c3360e745f55",
+  "sha256": "ce263571b862f642ffe5a1a8c50e75c674d9064882ed758628af31a544704df6",
   "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.0-zh-cn.20-beta.36",
   "apk_urls": [
-    "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36-update-fix.apk",
-    "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36.apk",
-    "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.36/starling-beta-0.9.0-arm64-v8a-b36.apk"
+    "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36r2-update.apk",
+    "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36r2.apk",
+    "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.36/starling-beta-0.9.0-arm64-v8a-b36r2.apk"
   ],
-  "apk_update_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36-update-fix.apk",
-  "apk_update_sha256": "dd7c0eb4aa60d08d01687a8051fe6ccbac98a9172489d98a0f81c3360e745f55",
+  "apk_update_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36r2-update.apk",
+  "apk_update_sha256": "ce263571b862f642ffe5a1a8c50e75c674d9064882ed758628af31a544704df6",
   "apk_update_size": "74.6 MiB",
-  "apk_full_sha256": "66ab11642bc90fb12e0d3286445e8bbc676bb4bd80415f3cc6df77142d762763",
+  "apk_full_sha256": "93382852d246afa702c6f715857340e30e433c817170c525e446e6cd5e94acd1",
   "apk_full_size": "110.9 MiB",
-  "notes": "beta.34/35 内容不变：LittleSkin 登录与皮肤、更新链路多源校验 — 补全触控设置页的未翻译文字（HUD 按钮与布局 / 摇杆、动作与陀螺仪） · 补全按键绑定页「输入方案」等未翻译文字",
-  "generated_at": "2026-12-20T09:39:41Z"
+  "notes": "补全触控设置与按键绑定页的中文 — 触控操作页：移动与视角灵敏度、控制中心与反馈、HUD 按钮与布局、摇杆/动作/陀螺仪等全部中文 · 按键绑定页：输入方案（键盘 / 方向键）等 · 其余内容同 beta.34/35（LittleSkin 登录与皮肤、更新链路修复）",
+  "generated_at": "2026-12-20T10:01:31Z"
 }
