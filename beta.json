@@ -11,8 +11,11 @@
     "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-arm64-v8a-b58.apk",
     "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.3-zh-cn.22-beta.1/starling-beta-0.9.3-arm64-v8a-b58.apk"
   ],
+  "apk_update_url": "",
+  "apk_update_sha256": "",
+  "apk_update_size": "",
   "apk_full_sha256": "6acd5e919053d086d7a62b60ca1d265c9f2e7054b024b01ea2132427581a4467",
   "apk_full_size": "103.0 MiB",
-  "notes": "0.9.3 汉化版测试 — 升级到上游 0.9.3：启动器/游戏新界面、Sunrise 设置、光影与资源包选项、皮肤自定义、模组、聊天设置等全中文；LittleSkin 登录与皮肤、陶瓦联机保留；0.9.0 升级时中文提示旧版游戏文件需重新准备并复用已下载资源；字体缺字与失败提示修复",
-  "generated_at": "2026-12-26T10:08:28Z"
+  "notes": "0.9.3 汉化版测试：升级上游 0.9.3 + 全界面汉化 — 升级上游 0.9.3：启动器与游戏新界面、Sunrise 设置、光影/资源包选项、自定义皮肤、模组、聊天设置、触控与按键等全中文；SimHei 字体与缺字修复。 · 保留我们的功能：LittleSkin 登录与皮肤（世界/服务器）、陶瓦联机（房间号）、皮肤站入口按钮。 · 0.9.0 → 0.9.3 升级：检测旧版游戏文件后中文提示重新准备，并复用已下载资源（约 384 MB 不再重下）；旧世界、账号、设置保留；准备/下载失败提示中文化，失败后可重试。",
+  "generated_at": "2026-12-26T13:02:02Z"
 }
