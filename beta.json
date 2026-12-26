@@ -1,22 +1,18 @@
 {
-  "build": 57,
-  "version": "0.9.0-zh-cn.20-beta.36",
-  "tag": "v0.9.0-zh-cn.20-beta.36",
-  "apk_name": "starling-beta-0.9.0-arm64-v8a-b36r4.apk",
-  "apk_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36r4-update.apk",
-  "size": "74.6 MiB",
-  "sha256": "eb54b08d69f05c2c3038ed2ca1d3b31de60381fae0219a9665e9ac45cba4ffb5",
-  "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.0-zh-cn.20-beta.36",
+  "build": 58,
+  "version": "0.9.3-zh-cn.22-beta.1",
+  "tag": "v0.9.3-zh-cn.22-beta.1",
+  "apk_name": "starling-beta-0.9.3-arm64-v8a-b58.apk",
+  "apk_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-arm64-v8a-b58.apk",
+  "size": "103.0 MiB",
+  "sha256": "6acd5e919053d086d7a62b60ca1d265c9f2e7054b024b01ea2132427581a4467",
+  "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.3-zh-cn.22-beta.1",
   "apk_urls": [
-    "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36r4-update.apk",
-    "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36r4.apk",
-    "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.0-zh-cn.20-beta.36/starling-beta-0.9.0-arm64-v8a-b36r4.apk"
+    "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-arm64-v8a-b58.apk",
+    "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.3-zh-cn.22-beta.1/starling-beta-0.9.3-arm64-v8a-b58.apk"
   ],
-  "apk_update_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.0-arm64-v8a-b36r4-update.apk",
-  "apk_update_sha256": "eb54b08d69f05c2c3038ed2ca1d3b31de60381fae0219a9665e9ac45cba4ffb5",
-  "apk_update_size": "74.6 MiB",
-  "apk_full_sha256": "88a8572ba82704fc3966e45857ef80f512bb9da54b705f40600a78941a8def00",
-  "apk_full_size": "110.9 MiB",
-  "notes": "补全触控设置与按键绑定页的中文 — 触控操作页全部中文化：控制方案四个取值、举盾方式（按钮/潜行）、攻击指示器方位（左/右）、自定义布局按钮 · 按键绑定页：输入方案（键盘 / 方向键） · 其余内容同 beta.34/35（LittleSkin 登录与皮肤、更新链路修复）",
-  "generated_at": "2026-12-26T05:52:47Z"
+  "apk_full_sha256": "6acd5e919053d086d7a62b60ca1d265c9f2e7054b024b01ea2132427581a4467",
+  "apk_full_size": "103.0 MiB",
+  "notes": "0.9.3 汉化版测试 — 升级到上游 0.9.3：启动器/游戏新界面、Sunrise 设置、光影与资源包选项、皮肤自定义、模组、聊天设置等全中文；LittleSkin 登录与皮肤、陶瓦联机保留；0.9.0 升级时中文提示旧版游戏文件需重新准备并复用已下载资源；字体缺字与失败提示修复",
+  "generated_at": "2026-12-26T10:08:28Z"
 }
