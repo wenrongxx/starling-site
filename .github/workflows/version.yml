@@ -25,6 +25,9 @@ jobs:
 
           TAG=$(jq -r '.tag_name' release.json)                  # v0.9.0-zh-cn.16
           BUILD=$(printf '%s' "$TAG" | sed -n 's/.*zh-cn\.\([0-9]\{1,\}\)$/\1/p')
+          # 0.9.3 起 build 不再由 tag 推导：Release 正文里的 <!-- build: NN --> 优先（tag 解析仅作旧格式兜底）。
+          MARKER=$(jq -r '.body' release.json | sed -n 's/.*<!-- build: \([0-9]\{1,\}\) -->.*/\1/p' | head -n1)
+          if [ -n "$MARKER" ]; then BUILD="$MARKER"; fi
           if [ -z "$BUILD" ]; then
             echo "tag $TAG has no zh-cn.N build number; leaving version.json alone"
             exit 0
@@ -115,12 +118,18 @@ jobs:
           fi
           TAG=$(jq -r '.tag_name' beta.json)
           BUILD=$(printf '%s' "$TAG" | sed -n 's/.*beta\.\([0-9]\{1,\}\)$/\1/p')
-          if [ -z "$BUILD" ]; then
-            echo "tag $TAG has no beta.N build number"
-            exit 0
+          # 0.9.3 起 build 不再 = 稳定版 build + beta.N：Release 正文里的 <!-- build: NN --> 优先。
+          MARKER=$(jq -r '.body' beta.json | sed -n 's/.*<!-- build: \([0-9]\{1,\}\) -->.*/\1/p' | head -n1)
+          if [ -n "$MARKER" ]; then
+            BUILD="$MARKER"
+          else
+            if [ -z "$BUILD" ]; then
+              echo "tag $TAG has no beta.N build number"
+              exit 0
+            fi
+            BASE=$(jq -r '.build' version.json)
+            BUILD=$((BASE + BUILD))
           fi
-          BASE=$(jq -r '.build' version.json)
-          BUILD=$((BASE + BUILD))
           APK_NAME=$(jq -r '.assets[] | select(.name | endswith(".apk")) | select(.name | test("update") | not) | .name' beta.json | head -n1)
           APK_SIZE=$(jq -r '.assets[] | select(.name | endswith(".apk")) | select(.name | test("update") | not) | .size' beta.json | head -n1)
           APK_URL=$(jq -r '.assets[] | select(.name | endswith(".apk")) | select(.name | test("update") | not) | .browser_download_url' beta.json | head -n1)
