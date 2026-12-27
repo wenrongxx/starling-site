@@ -1,13 +1,14 @@
 {
-  "build": 65,
+  "build": 29,
   "version": "0.9.3-zh-cn.22-beta.8",
   "tag": "v0.9.3-zh-cn.22-beta.8",
   "apk_name": "starling-beta-0.9.3-zh-cn.22-beta.8.apk",
-  "apk_url": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.3-zh-cn.22-beta.8/starling-beta-0.9.3-zh-cn.22-beta.8.apk",
+  "apk_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-zh-cn.22-beta.8.apk",
   "size": "141.1 MiB",
   "sha256": "f33fdbda245b31a38d9c6391b72b7aced1b775b8ad14cfc47c71747f152e06a5",
   "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.3-zh-cn.22-beta.8",
   "apk_urls": [
+    "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-zh-cn.22-beta.8.apk",
     "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.3-zh-cn.22-beta.8/starling-beta-0.9.3-zh-cn.22-beta.8.apk"
   ],
   "apk_update_url": "",
@@ -15,6 +16,6 @@
   "apk_update_size": "",
   "apk_full_sha256": "f33fdbda245b31a38d9c6391b72b7aced1b775b8ad14cfc47c71747f152e06a5",
   "apk_full_size": "141.1 MiB",
-  "notes": "0.9.3 汉化测试版 beta.8：许可主体/身份修正（Starling Additional Terms + Sunrise Additional Terms 双许可；三行 Required Notices；本 fork 贡献者版权；基于 Starling + 非官方旁标；原创“中”图标/标识，不再使用 Starling 图标/H 标）；陶瓦联机目前不可用（默认公共节点无 DNS/连不上，已标停用并禁用开房/加入，请用与好友一起玩）；保留 beta.7 的官方未修改独立程序/HTTP/AGPL 例外与 targetSdk 28 取舍；beta.7 已 Draft；每个 Release 附完整源码与内置许可/声明。",
-  "generated_at": "2026-12-28T03:00:00Z"
+  "notes": "Starling 0.9.3 简体中文汉化测试版 · beta.8（许可主体/身份修正；陶瓦联机目前不可用） — LICENSE = 上游当前 PolyForm Shield 1.0.0 + Starling Additional Terms 1.0（Required Notice: Copyright The Starling contributors；Licensor Line of Business: Starling；原文未改）。 · 新增 LICENSES/Sunrise-PolyForm-Shield.txt = 上游当前 Sunrise Additional Terms 1.0（Required Notice: Copyright The Sunrise contributors；用于 Sunrise 代码/同步部分；原文未改）。 · Horizon 早期代码 MIT（LICENSES/MIT-Horizon.txt）；LICENSING.md、THIRD_PARTY_NOTICES.md、LICENSES/IMPORTS、README.upstream.md 对齐上游当前版本。",
+  "generated_at": "2026-12-27T22:16:00Z"
 }
