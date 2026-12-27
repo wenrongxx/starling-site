@@ -123,6 +123,13 @@ jobs:
           if [ -n "$MARKER" ]; then
             BUILD="$MARKER"
           else
+            # 0.9.3+ 的 build 必须写在 Release 正文（<!-- build: NN -->）；旧的 base+beta.N 只适用于 0.9.0 线。
+            case "$TAG" in
+              v0.9.3-*)
+                echo "tag $TAG has no <!-- build: NN --> marker in its body; leaving beta.json alone"
+                exit 0
+                ;;
+            esac
             if [ -z "$BUILD" ]; then
               echo "tag $TAG has no beta.N build number"
               exit 0
@@ -152,13 +159,19 @@ jobs:
             UPDATE_SIZE=$(awk -v b="$UPDATE_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
           fi
           # 旧客户端按 apk_url 下载、用 sha256/size 判断：有更新包就让它们指向更新包。
-          APK_URL_SELECT="$R2BASE/$APK_NAME"
-          APK_URLS_SELECT="[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]"
-          if [ -n "$UPDATE_SHA256" ]; then
+          # beta 包目前未同步到 dl 镜像（只在 GitHub Release）；只有镜像确实存在时才放前面，避免更新首条 404。
+          R2_STATUS=$(curl -s -o /dev/null -w '%{http_code}' -I "$R2BASE/$APK_NAME" || true)
+          if [ -n "$UPDATE_SHA256" ] && [ "$R2_STATUS" = "200" ]; then
             APK_URL_SELECT="$UPDATE_URL"
             APK_URLS_SELECT="[\"$UPDATE_URL\", \"$R2BASE/$APK_NAME\", \"$APK_URL\"]"
             SHA256="$UPDATE_SHA256"
             SIZE="$UPDATE_SIZE"
+          elif [ "$R2_STATUS" = "200" ]; then
+            APK_URL_SELECT="$R2BASE/$APK_NAME"
+            APK_URLS_SELECT="[\"$R2BASE/$APK_NAME\", \"$APK_URL\"]"
+          else
+            APK_URL_SELECT="$APK_URL"
+            APK_URLS_SELECT="[\"$APK_URL\"]"
           fi
           HEAD=$(jq -r '.body' beta.json | sed -n 's/^## //p' | head -n1)
           BULLETS=$(jq -r '[.body | split("\n")[] | select(startswith("- "))][0:3] | map(sub("^- "; "")) | join(" · ")' beta.json)
@@ -195,10 +208,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet version.json; then
+          if git diff --quiet version.json beta.json; then
             echo "unchanged"
             exit 0
           fi
-          git add version.json beta.json 2>/dev/null || git add version.json
+          git add version.json beta.json
           git commit -m "chore: version.json from the latest release"
           git push
