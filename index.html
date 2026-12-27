@@ -182,17 +182,17 @@
 
 <main>
   <div class="wrap hero">
-    <span class="pill"><span class="dot"></span> Android · arm64-v8a · 持续更新</span>
+    <span class="pill"><span class="dot"></span> Android · arm64-v8a · 0.9.0 已停止维护 · 0.9.3 测试版继续更新</span>
     <h1>让 Starling 说<em>中文</em></h1>
     <p class="lead">
       Starling（Horizon，基于 <a href="https://github.com/sunrise-org/sunrise" target="_blank" rel="noopener">Sunrise</a>）是运行在安卓上的 Minecraft Java 版启动器与游戏。
       这是它的<strong>非官方简体中文汉化版</strong>：启动器、设置向导、游戏内菜单全部中文化，
       并修掉了中文相关的缺字、语言设置、下载源等一堆问题；新增 LittleSkin 皮肤站登录与皮肤、内置陶瓦联机、基岩版触控界面。<br>
-      正式版 0.9.0 按 AGPL-3.0-or-later 发布；0.9.3 测试版按上游 <strong>PolyForm Shield 1.0.0 + Sunrise Additional Terms 1.0</strong> 发布，两者分开、互不并入。
+      正式版 0.9.0 按 AGPL-3.0-or-later 发布，<strong>已停止维护（2026-12-28，最后构建 r38）</strong>；0.9.3 测试版按上游 <strong>PolyForm Shield 1.0.0 + Sunrise Additional Terms 1.0</strong> 发布并继续测试更新，两者分开、互不并入。
     </p>
 
     <p class="lead" style="margin:10px 0 18px;padding:10px 14px;border-radius:12px;background:rgba(255,196,0,.08);border:1px solid rgba(255,196,0,.35);font-size:14px">
-      ⚠️ 注意：<strong>v0.9.0-zh-cn.20 及更早版本无法自动检测更新</strong>（旧版打包标志所致），请<strong>手动下载</strong>最新版安装一次；v0.9.0-zh-cn.21 起更新提示恢复正常。
+      ℹ️ <strong>0.9.0 正式版已停止维护（2026-12-28）</strong>：不再发布新版；历史发布、源码与许可保留。0.9.3 测试版继续更新，见右侧测试版卡片。0.9.0 的 AGPL 全文、Terracotta 修改源、对应源码与停止维护说明见 Release 附件与仓库。
     </p>
 
     <div class="versions">
@@ -205,6 +205,8 @@
           <span>大小</span><span id="apk-size">110.9 MiB</span>
           <span>SHA-256</span><code id="apk-sha">c37466fc6d9ccf04e83888af57e7711e9482fea16418b47897dff3fadd47975f</code>
         </div>
+
+        <p class="ver-notes" style="margin-top:8px">正式版 0.9.0 已停止维护（最终构建 r38）；源码 <code>starling-0.9.0-zh-cn-src.zip</code>、AGPL 全文与声明随 Release 提供。</p>
 
         <div class="card-actions">
           <a class="btn btn-primary" id="download-btn" href="https://github.com/wenrongxx/starling-zh-cn/releases/latest" target="_blank" rel="noopener">下载正式版</a>
@@ -390,7 +392,7 @@
       <h2>合规说明</h2>
       <p class="sub">简版，完整内容见各仓库里的 LICENSE、FORK-NOTICE.md、THIRD_PARTY_NOTICES.md 与 LICENSES/。</p>
       <div class="notice">
-        <p><strong>0.9.0 正式版</strong>（<a href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">starling-zh-cn</a>）：基于上游 Starling v0.9.0（MIT），本仓库按 <strong>AGPL-3.0-or-later</strong> 发布（见 <code>LICENSE</code> 与 <code>LICENSE-MIT.txt</code>）；含内置陶瓦联机（AGPL-3.0），对应源码/构建见该仓库。</p>
+        <p><strong>0.9.0 正式版</strong>（<a href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">starling-zh-cn</a>，<strong>已停止维护</strong>，最后构建 r38）：基于上游 Starling v0.9.0（MIT），本仓库自有层按 <strong>AGPL-3.0-or-later</strong> 发布（见 <code>LICENSE</code> 与 <code>LICENSE-MIT.txt</code>）；含内置陶瓦联机（AGPL-3.0，<code>libterracotta.so</code> 为上游 0.4.2 未修改预构建，修改/新增 Java 源与构建说明见仓库 <code>source/</code>）；对应源码 <code>starling-0.9.0-zh-cn-src.zip</code>、AGPL 全文与更新后的声明随 Release 提供（旧 r37/r38 APK 内缺 AGPL 全文）。旧签名密码曾在早期文档泄露，已从当前仓库移除且不再使用；如恢复维护须更换新密钥。</p>
         <p><strong>0.9.3 测试版</strong>（<a href="https://github.com/wenrongxx/starling-zh-cn-beta" target="_blank" rel="noopener">starling-zh-cn-beta</a>）：非官方分支，基于 <a href="https://github.com/sunrise-org/sunrise" target="_blank" rel="noopener">Sunrise</a> 与 <a href="https://github.com/starling-client/starling" target="_blank" rel="noopener">Starling</a>；按 <strong>PolyForm Shield License 1.0.0 + Sunrise Additional Terms 1.0</strong> 发布（见 beta 仓库 <code>LICENSE</code>、<code>FORK-NOTICE.md</code>、<code>LICENSES/</code>）；每个 Release 附<strong>完整对应源码</strong>（<code>*-src.zip</code>）与签名 APK，APK 内置 <code>assets/licenses/</code>（含 Required Notice、FORK-NOTICE、Terracotta AGPL、JRE 与字体 OFL）。</p>
         <p><strong>随包附带的第三方组件</strong>：陶瓦联机 Terracotta（AGPL-3.0；<code>libterracotta.so</code> 为上游 0.4.2 未修改预构建，<code>TerracottaAndroidAPI.java</code> 修改源码随源码包；AGPL 全文在 <code>LICENSES/AGPL-3.0-or-later.txt</code>）、OpenJDK 25（GPLv2 + Classpath Exception，<strong>随包分发</strong>，附许可证与源码地址）、Noto Sans SC / Geist 字体（SIL OFL 1.1，OFL 随 <code>lowbudget.zip</code> 与 <code>assets/licenses/</code> 分发）。</p>
         <p><strong>不随包分发</strong>：Minecraft 游戏 jar、assets 与 Mojang 官方贴图；首次启动时由应用从 Mojang 官方地址下载。</p>
@@ -407,6 +409,7 @@
       <a href="https://github.com/wenrongxx/starling-zh-cn-beta/releases/latest" target="_blank" rel="noopener">测试版 Releases</a>
       <a href="https://github.com/wenrongxx/starling-zh-cn-beta/blob/main/LICENSE" target="_blank" rel="noopener">0.9.3 许可</a>
       <a href="https://github.com/wenrongxx/starling-zh-cn-beta/blob/main/FORK-NOTICE.md" target="_blank" rel="noopener">0.9.3 合规声明</a>
+      <a href="https://github.com/wenrongxx/starling-zh-cn/releases/tag/v0.9.0-zh-cn.21" target="_blank" rel="noopener">0.9.0 源码/发布</a>
       <a href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">0.9.0 GitHub</a>
       <a href="https://github.com/wenrongxx/starling-zh-cn/blob/main/NOTICE.md" target="_blank" rel="noopener">0.9.0 NOTICE</a>
       <a href="https://github.com/wenrongxx/starling-zh-cn/blob/main/LICENSE" target="_blank" rel="noopener">0.9.0 AGPL-3.0</a>
