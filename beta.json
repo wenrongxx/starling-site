@@ -15,6 +15,6 @@
   "apk_update_size": "",
   "apk_full_sha256": "0bc42b604a79fb3569f9f33bf93d54c3c27814e162083d0fd83f757dcaf7659b",
   "apk_full_size": "141.2 MiB",
-  "notes": "0.9.3 汉化测试版 beta.7：陶瓦联机改为官方未修改独立程序（独立进程 + 本机 HTTP + 署名；AGPL 例外①②；无 JNI/VpnService）；targetSdk 28 取舍（非 Play/侧载）；修复联机页滚动；已知限制：房客公共节点/游戏内 HUD 入口未完全验证。每个 Release 附完整源码与内置许可/声明。",
+  "notes": "0.9.3 汉化测试版 beta.7：陶瓦联机改为官方未修改独立程序（独立进程 + 本机 HTTP + 署名；AGPL 例外①②；无 JNI/VpnService）；targetSdk 28 取舍（非 Play/侧载）；修复联机页滚动；游戏内 HUD 左上角 H→联机、真实 LAN 创建房间已验证；房客因默认公共节点当前不可用而暂不可用；Mods/Compile 等未完整回归。每个 Release 附完整源码与内置许可/声明。",
   "generated_at": "2026-12-28T02:00:00Z"
 }
