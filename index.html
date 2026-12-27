@@ -288,8 +288,8 @@
         </div>
         <div class="card">
           <div class="ico">联</div>
-          <h3>内置陶瓦联机（实验）</h3>
-          <p>游戏内控制中心 → 联机：创建/加入房间、复制房间号、查看状态；连上后在「多人游戏」里直连房间地址，手机流量或双重 CGNAT 也能一起玩。</p>
+          <h3>陶瓦联机（官方独立程序）</h3>
+          <p>联机页创建/加入房间、复制房间号；陶瓦改为<b>官方未修改的独立程序</b>（独立进程 + 本机 HTTP，无需 VPN 授权；依据 AGPL 例外，界面署名）。<br><span style="font-size:12px;opacity:.82">测试版取舍：targetSdk 28（Android 10+ 运行需要；仅侧载/自用）；房客依赖公共节点，部分网络可能不可达。</span></p>
         </div>
         <div class="card">
           <div class="ico">更</div>
@@ -393,8 +393,8 @@
       <p class="sub">简版，完整内容见各仓库里的 LICENSE、FORK-NOTICE.md、THIRD_PARTY_NOTICES.md 与 LICENSES/。</p>
       <div class="notice">
         <p><strong>0.9.0 正式版</strong>（<a href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">starling-zh-cn</a>，<strong>已停止维护</strong>，最后构建 r38）：基于上游 Starling v0.9.0（MIT），本仓库自有层按 <strong>AGPL-3.0-or-later</strong> 发布（见 <code>LICENSE</code> 与 <code>LICENSE-MIT.txt</code>）；含内置陶瓦联机（AGPL-3.0，<code>libterracotta.so</code> 为上游 0.4.2 未修改预构建，修改/新增 Java 源与构建说明见仓库 <code>source/</code>）；对应源码 <code>starling-0.9.0-zh-cn-src.zip</code>、AGPL 全文与更新后的声明随 Release 提供（旧 r37/r38 APK 内缺 AGPL 全文）。旧签名密码曾在早期文档泄露，已从当前仓库移除且不再使用；如恢复维护须更换新密钥。</p>
-        <p><strong>0.9.3 测试版</strong>（<a href="https://github.com/wenrongxx/starling-zh-cn-beta" target="_blank" rel="noopener">starling-zh-cn-beta</a>）：非官方分支，基于 <a href="https://github.com/sunrise-org/sunrise" target="_blank" rel="noopener">Sunrise</a> 与 <a href="https://github.com/starling-client/starling" target="_blank" rel="noopener">Starling</a>；按 <strong>PolyForm Shield License 1.0.0 + Sunrise Additional Terms 1.0</strong> 发布（见 beta 仓库 <code>LICENSE</code>、<code>FORK-NOTICE.md</code>、<code>LICENSES/</code>）；每个 Release 附<strong>完整对应源码</strong>（<code>*-src.zip</code>）与签名 APK，APK 内置 <code>assets/licenses/</code>（含 Required Notice、FORK-NOTICE、Terracotta AGPL、JRE 与字体 OFL）。</p>
-        <p><strong>随包附带的第三方组件</strong>：陶瓦联机 Terracotta（AGPL-3.0；<code>libterracotta.so</code> 为上游 0.4.2 未修改预构建，<code>TerracottaAndroidAPI.java</code> 修改源码随源码包；AGPL 全文在 <code>LICENSES/AGPL-3.0-or-later.txt</code>）、OpenJDK 25（GPLv2 + Classpath Exception，<strong>随包分发</strong>，附许可证与源码地址）、Noto Sans SC / Geist 字体（SIL OFL 1.1，OFL 随 <code>lowbudget.zip</code> 与 <code>assets/licenses/</code> 分发）。</p>
+        <p><strong>0.9.3 测试版</strong>（<a href="https://github.com/wenrongxx/starling-zh-cn-beta" target="_blank" rel="noopener">starling-zh-cn-beta</a>，当前 <strong>beta.7</strong>）：非官方分支，基于 <a href="https://github.com/sunrise-org/sunrise" target="_blank" rel="noopener">Sunrise</a> 与 <a href="https://github.com/starling-client/starling" target="_blank" rel="noopener">Starling</a>；按 <strong>PolyForm Shield License 1.0.0 + Sunrise Additional Terms 1.0</strong> 发布（见 beta 仓库 <code>LICENSE</code>、<code>FORK-NOTICE.md</code>、<code>LICENSES/</code>）；每个 Release 附<strong>完整对应源码</strong>（<code>*-src.zip</code>）与签名 APK，APK 内置 <code>assets/licenses/</code>（含 Required Notice、FORK-NOTICE、Terracotta AGPL、JRE 与字体 OFL）。<br>beta.7 的陶瓦改为官方未修改的独立程序（独立进程 + 本机 HTTP + 署名，依据 AGPL 例外①②；App 不含 AGPL 代码）；为让未修改 daemon 在 Android 10+ W^X 下运行，APK 设 <strong>targetSdk 28</strong>（仅适合侧载/自用，不适合 Google Play；详见 beta 仓库 FORK-NOTICE 与 Release 说明）。</p>
+        <p><strong>随包附带的第三方组件</strong>：陶瓦联机 Terracotta（0.9.3 beta.7：<strong>官方未修改</strong> v0.4.2 Linux arm64 独立程序，AGPL-3.0-or-later，独立进程、经本机 HTTP 通信、界面署名，依据 AGPL 例外①②，无修改源码；AGPL 全文与源码链接见 <code>LICENSES/AGPL-3.0-or-later.txt</code>/<code>FORK-NOTICE.md</code>；0.9.0 归档线仍为旧 JNI 实现）、OpenJDK 25（GPLv2 + Classpath Exception，<strong>随包分发</strong>，附许可证与源码地址）、Noto Sans SC / Geist 字体（SIL OFL 1.1，OFL 随 <code>lowbudget.zip</code> 与 <code>assets/licenses/</code> 分发）。</p>
         <p><strong>不随包分发</strong>：Minecraft 游戏 jar、assets 与 Mojang 官方贴图；首次启动时由应用从 Mojang 官方地址下载。</p>
         <p><strong>非官方</strong>：本项目与 Mojang、Microsoft、Starling、Horizon、Sunrise 均无隶属关系；“Minecraft” 是 Mojang 的商标。0.9.3 测试版不使用 Sunrise 的 logo/图标、登录/更新/遥测/签名服务：更新走自有站点、自有发布签名、Android 关闭 Sunrise 遥测（<code>SUNRISE_TELEMETRY_URL=off</code>）；模组商店/编译使用 Starling 上游服务（非 Sunrise，可自建）。</p>
       </div>
