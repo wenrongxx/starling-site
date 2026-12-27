@@ -1,21 +1,21 @@
 {
-  "build": 58,
-  "version": "0.9.3-zh-cn.22-beta.1",
-  "tag": "v0.9.3-zh-cn.22-beta.1",
-  "apk_name": "starling-beta-0.9.3-arm64-v8a-b58.apk",
-  "apk_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-arm64-v8a-b58.apk",
-  "size": "103.0 MiB",
-  "sha256": "6acd5e919053d086d7a62b60ca1d265c9f2e7054b024b01ea2132427581a4467",
-  "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.3-zh-cn.22-beta.1",
+  "build": 63,
+  "version": "0.9.3-zh-cn.22-beta.6",
+  "tag": "v0.9.3-zh-cn.22-beta.6",
+  "apk_name": "starling-beta-0.9.3-zh-cn.22-beta.6.apk",
+  "apk_url": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.3-zh-cn.22-beta.6/starling-beta-0.9.3-zh-cn.22-beta.6.apk",
+  "size": "136.5 MiB",
+  "sha256": "342d87645ee193ed2787940b8ebc95680af9a7f917183ef25476f029fccfc8d0",
+  "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.3-zh-cn.22-beta.6",
   "apk_urls": [
-    "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-arm64-v8a-b58.apk",
-    "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.3-zh-cn.22-beta.1/starling-beta-0.9.3-arm64-v8a-b58.apk"
+    "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.3-zh-cn.22-beta.6/starling-beta-0.9.3-zh-cn.22-beta.6.apk",
+    "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-zh-cn.22-beta.6.apk"
   ],
   "apk_update_url": "",
   "apk_update_sha256": "",
   "apk_update_size": "",
-  "apk_full_sha256": "6acd5e919053d086d7a62b60ca1d265c9f2e7054b024b01ea2132427581a4467",
-  "apk_full_size": "103.0 MiB",
-  "notes": "0.9.3 汉化版测试：升级上游 0.9.3 + 全界面汉化 — 升级上游 0.9.3：启动器与游戏新界面、Sunrise 设置、光影/资源包选项、自定义皮肤、模组、聊天设置、触控与按键等全中文；SimHei 字体与缺字修复。 · 保留我们的功能：LittleSkin 登录与皮肤（世界/服务器）、陶瓦联机（房间号）、皮肤站入口按钮。 · 0.9.0 → 0.9.3 升级：检测旧版游戏文件后中文提示重新准备，并复用已下载资源（约 384 MB 不再重下）；旧世界、账号、设置保留；准备/下载失败提示中文化，失败后可重试。",
-  "generated_at": "2026-12-27T13:16:04Z"
+  "apk_full_sha256": "342d87645ee193ed2787940b8ebc95680af9a7f917183ef25476f029fccfc8d0",
+  "apk_full_size": "136.5 MiB",
+  "notes": "0.9.3 汉化测试版（合规版）— 基于 Sunrise 的非官方分支，按 PolyForm Shield + Sunrise Additional Terms 发布；每个 Release 附完整源码与内置许可/声明的 APK。功能：全界面中文化、LittleSkin 登录与皮肤、陶瓦联机、测试版通道、公共 GitHub 镜像、商店/Compile v2 修复、Linux 构建并固定上游 build ID（商店已有库模组可 Compile→重启→加载）。目录搜索仍可能较慢；商店无库模组仍需构建服务。",
+  "generated_at": "2026-12-28T00:20:00Z"
 }
