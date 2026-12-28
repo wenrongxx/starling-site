@@ -159,7 +159,7 @@ jobs:
             UPDATE_SIZE=$(awk -v b="$UPDATE_SIZE" 'BEGIN { printf "%.1f MiB", b/1048576 }')
           fi
           # 旧客户端按 apk_url 下载、用 sha256/size 判断：有更新包就让它们指向更新包。
-          # beta 包目前未同步到 dl 镜像（只在 GitHub Release）；只有镜像确实存在时才放前面，避免更新首条 404。
+          # beta 包在 dl 镜像存在时（R2 上传后）放前面；不存在时只用 GitHub，避免更新首条 404。
           R2_STATUS=$(curl -s -o /dev/null -w '%{http_code}' -I "$R2BASE/$APK_NAME" || true)
           if [ -n "$UPDATE_SHA256" ] && [ "$R2_STATUS" = "200" ]; then
             APK_URL_SELECT="$UPDATE_URL"
