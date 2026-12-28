@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Starling 简体中文汉化（非官方）</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="Starling（非官方简体中文汉化；基于 Starling，Starling 基于 Sunrise）Minecraft Java 版安卓启动器汉化版：全界面汉化、正版登录、缺字修复、下载源自动测速；0.9.0 正式版 AGPL、0.9.3 测试版按 Starling/Sunrise 双许可；陶瓦联机目前不可用，请用与好友一起玩；0.9.3 测试版按 PolyForm Shield + Sunrise Additional Terms。">
+<meta name="description" content="Starling（非官方简体中文汉化；基于 Starling，Starling 基于 Sunrise）Minecraft Java 版安卓启动器汉化版：全界面汉化、正版登录、缺字修复、下载源自动测速；0.9.0 正式版 AGPL、0.9.3 测试版按 Starling/Sunrise 双许可；beta.9 起移除陶瓦联机，请用与好友一起玩；0.9.3 测试版按 Starling + Sunrise 双许可。">
 <meta property="og:title" content="Starling 简体中文汉化">
 <meta property="og:description" content="Minecraft Java 版安卓启动器的简体中文汉化版">
 <meta property="og:type" content="website">
@@ -199,7 +199,7 @@
     <div class="versions">
       <div class="ver-card">
         <h3>正式版 <span class="ver" id="latest-version">v0.9.0-zh-cn.20</span></h3>
-        <p class="ver-notes" id="latest-notes">内置陶瓦联机 + 源码构建</p>
+        <p class="ver-notes" id="latest-notes">0.9.0 归档线：内置陶瓦联机（旧 JNI）</p>
 
         <div class="kv">
           <span>APK</span><code id="apk-name">starling-0.9.0-arm64-v8a-zh-cn-built-r37.apk</code>
@@ -289,8 +289,8 @@
         </div>
         <div class="card">
           <div class="ico">联</div>
-          <h3>陶瓦联机（目前不可用）</h3>
-          <p><b>陶瓦联机目前不可用</b>：默认公共节点不可用，房客无法加入（实测连不上）。请使用「<b>与好友一起玩</b>」（Play with Friends）。<br><span style="font-size:12px;opacity:.82">陶瓦程序仍随包（官方未修改独立程序、独立进程 + 本机 HTTP、AGPL 例外、界面署名；targetSdk 28 取舍）；待上游节点恢复/提供公共节点配置后再启用。</span></p>
+          <h3>陶瓦联机已移除（beta.9）</h3>
+          <p><b>beta.9 起移除陶瓦联机</b>（陶瓦相关代码、预置程序、AGPL 许可与文档已归档本地，不随包分发；APK 不再含 daemon/AGPL；targetSdk 回到 35）。<br><span style="font-size:12px;opacity:.82">请使用「<b>与好友一起玩</b>」（Play with Friends）联机；beta.9 之前的 beta.8 仍保留旧实现，但已不是最新。</span></p>
         </div>
         <div class="card">
           <div class="ico">更</div>
@@ -383,7 +383,7 @@
       <details>
         <summary>这是官方版本吗？</summary>
         <p>不是。这是社区非官方汉化，与 Mojang、Microsoft、Starling、Horizon 及 Sunrise 项目都没有隶属关系。
-        0.9.0 正式版按 AGPL-3.0-or-later 发布（上游 v0.9.0 为 MIT）；0.9.3 测试版按当前上游双许可（Starling Additional Terms 1.0 + Sunrise Additional Terms 1.0）与本 fork 贡献署名发布（见测试版仓库 LICENSE、LICENSES/Sunrise-PolyForm-Shield.txt、NOTICE.md 与 FORK-NOTICE.md）。安装包里不含 Minecraft 游戏资源（首次启动时由应用自行下载）。</p>
+        0.9.0 正式版按 AGPL-3.0-or-later 发布（上游 v0.9.0 为 MIT）；0.9.3 测试版按当前上游双许可（Starling Additional Terms 1.0 + Sunrise Additional Terms 1.0）与本 fork 贡献署名发布（见测试版仓库 LICENSE、LICENSES/Sunrise-PolyForm-Shield.txt、NOTICE.md 与 FORK-NOTICE.md）；beta.9 起移除陶瓦联机，保留 Play with Friends。安装包里不含 Minecraft 游戏资源（首次启动时由应用自行下载）。</p>
       </details>
     </div>
   </section>
@@ -394,8 +394,8 @@
       <p class="sub">简版，完整内容见各仓库里的 LICENSE、FORK-NOTICE.md、THIRD_PARTY_NOTICES.md 与 LICENSES/。</p>
       <div class="notice">
         <p><strong>0.9.0 正式版</strong>（<a href="https://github.com/wenrongxx/starling-zh-cn" target="_blank" rel="noopener">starling-zh-cn</a>，<strong>已停止维护</strong>，最后构建 r38）：基于上游 Starling v0.9.0（MIT），本仓库自有层按 <strong>AGPL-3.0-or-later</strong> 发布（见 <code>LICENSE</code> 与 <code>LICENSE-MIT.txt</code>）；含内置陶瓦联机（AGPL-3.0，<code>libterracotta.so</code> 为上游 0.4.2 未修改预构建，修改/新增 Java 源与构建说明见仓库 <code>source/</code>）；对应源码 <code>starling-0.9.0-zh-cn-src.zip</code>、AGPL 全文与更新后的声明随 Release 提供（旧 r37/r38 APK 内缺 AGPL 全文）。旧签名密码曾在早期文档泄露，已从当前仓库移除且不再使用；如恢复维护须更换新密钥。</p>
-        <p><strong>0.9.3 测试版</strong>（<a href="https://github.com/wenrongxx/starling-zh-cn-beta" target="_blank" rel="noopener">starling-zh-cn-beta</a>，当前 <strong>beta.8</strong>）：非官方汉化分支，<strong>基于 <a href="https://github.com/starling-client/starling" target="_blank" rel="noopener">Starling</a></strong>（Starling 基于 <a href="https://github.com/sunrise-org/sunrise" target="_blank" rel="noopener">Sunrise</a>）。许可主体为<b>各贡献者</b>（Each contributor is the licensor of their own contribution）：Starling 自有代码按 <strong>PolyForm Shield 1.0.0 + Starling Additional Terms 1.0</strong>（<code>LICENSE</code>）；Sunrise 代码按 <strong>PolyForm Shield 1.0.0 + Sunrise Additional Terms 1.0</strong>（<code>LICENSES/Sunrise-PolyForm-Shield.txt</code>）；Horizon 早期代码 MIT；本 fork 的原创改动 © 2026 wenrongxx 与中文汉化贡献者，按适用条款提供；<code>NOTICE.md</code>/<code>FORK-NOTICE.md</code> 载明三行 Required Notices 与许可主体。每个 Release 附<strong>完整对应源码</strong>（<code>*-src.zip</code>）与签名 APK，APK 内置 <code>assets/licenses/</code>（含双许可、Required Notices、FORK-NOTICE/NOTICE、JRE、字体 OFL、陶瓦 AGPL）。<br>本分支不使用 Starling/Sunrise 的 logo/图标（app 图标与界面使用本 fork 原创“中”标识），不使用其官方登录/更新/遥测/签名服务；名称旁标“非官方”。<b>陶瓦联机目前不可用</b>（默认公共节点不可用，房客连不上）；请使用「与好友一起玩」。</p>
-        <p><strong>随包附带的第三方组件</strong>：陶瓦联机 Terracotta（<strong>官方未修改</strong> v0.4.2 Linux arm64 独立程序，AGPL-3.0-or-later，独立进程、经本机 HTTP 通信、界面署名，依据 AGPL 例外①②，无修改源码；<b>目前不可用</b>；AGPL 全文与源码链接见 <code>LICENSES/AGPL-3.0-or-later.txt</code>/<code>FORK-NOTICE.md</code>；0.9.0 归档线仍为旧 JNI 实现）、OpenJDK 25（GPLv2 + Classpath Exception，<strong>随包分发</strong>，附许可证与源码地址）、Noto Sans SC / Geist 字体（SIL OFL 1.1，OFL 随 <code>lowbudget.zip</code> 与 <code>assets/licenses/</code> 分发）。</p>
+        <p><strong>0.9.3 测试版</strong>（<a href="https://github.com/wenrongxx/starling-zh-cn-beta" target="_blank" rel="noopener">starling-zh-cn-beta</a>，当前 <strong>beta.9</strong>）：非官方汉化分支，<strong>基于 <a href="https://github.com/starling-client/starling" target="_blank" rel="noopener">Starling</a></strong>（Starling 基于 <a href="https://github.com/sunrise-org/sunrise" target="_blank" rel="noopener">Sunrise</a>）。许可主体为<b>各贡献者</b>（Each contributor is the licensor of their own contribution）：Starling 自有代码按 <strong>PolyForm Shield 1.0.0 + Starling Additional Terms 1.0</strong>（<code>LICENSE</code>）；Sunrise 代码按 <strong>PolyForm Shield 1.0.0 + Sunrise Additional Terms 1.0</strong>（<code>LICENSES/Sunrise-PolyForm-Shield.txt</code>）；Horizon 早期代码 MIT；本 fork 的原创改动 © 2026 wenrongxx 与中文汉化贡献者，按适用条款提供；<code>NOTICE.md</code>/<code>FORK-NOTICE.md</code> 载明三行 Required Notices 与许可主体。每个 Release 附<strong>完整对应源码</strong>（<code>*-src.zip</code>）与签名 APK，APK 内置 <code>assets/licenses/</code>（含双许可、Required Notices、FORK-NOTICE/NOTICE、JRE、字体 OFL；<b>beta.9 起不再含陶瓦 AGPL/程序</b>）。<br>本分支不使用 Starling/Sunrise 的 logo/图标（app 图标与界面使用本 fork 原创“中”标识），不使用其官方登录/更新/遥测/签名服务；名称旁标“非官方”。<b>beta.9 已移除陶瓦联机</b>（相关代码/程序/AGPL 归档本地，不随包）；请使用「与好友一起玩」（Play with Friends）。</p>
+        <p><strong>随包附带的第三方组件</strong>：OpenJDK 25（GPLv2 + Classpath Exception，<strong>随包分发</strong>，附许可证与源码地址）、Noto Sans SC / Geist 字体（SIL OFL 1.1，OFL 随 <code>lowbudget.zip</code> 与 <code>assets/licenses/</code> 分发）。<b>beta.9 起不再随包分发陶瓦联机 Terracotta</b>（代码/程序/AGPL 已归档本地，不发布；0.9.0 归档线仍保留旧 JNI 实现）。</p>
         <p><strong>不随包分发</strong>：Minecraft 游戏 jar、assets 与 Mojang 官方贴图；首次启动时由应用从 Mojang 官方地址下载。</p>
         <p><strong>非官方</strong>：本项目与 Mojang、Microsoft、Starling、Horizon、Sunrise 均无隶属关系；“Minecraft” 是 Mojang 的商标。0.9.3 测试版不使用 Starling/Sunrise 的 logo/图标（使用原创“中”标识）或官方登录/更新/遥测/签名服务：更新走自有站点、自有发布签名、Android 关闭遥测（<code>SUNRISE_TELEMETRY_URL=off</code>）；模组商店/编译使用 Starling 上游公开服务（可自建）。</p>
       </div>
@@ -507,3 +507,5 @@ fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
 </script>
 </body>
 </html>
+
+
