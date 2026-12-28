@@ -3,12 +3,11 @@
   "version": "0.9.3-zh-cn.22-beta.9",
   "tag": "v0.9.3-zh-cn.22-beta.9",
   "apk_name": "starling-beta-0.9.3-zh-cn.22-beta.9.apk",
-  "apk_url": "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-zh-cn.22-beta.9.apk",
+  "apk_url": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.3-zh-cn.22-beta.9/starling-beta-0.9.3-zh-cn.22-beta.9.apk",
   "size": "132.6 MiB",
   "sha256": "2952bcf253b1e4885d0816006c6ad945afef921042844953e9297ccd1060c754",
   "page": "https://github.com/wenrongxx/starling-zh-cn-beta/releases/tag/v0.9.3-zh-cn.22-beta.9",
   "apk_urls": [
-    "https://dl.starling.wenrongxx.top/starling-beta-0.9.3-zh-cn.22-beta.9.apk",
     "https://github.com/wenrongxx/starling-zh-cn-beta/releases/download/v0.9.3-zh-cn.22-beta.9/starling-beta-0.9.3-zh-cn.22-beta.9.apk"
   ],
   "apk_update_url": "",
@@ -16,6 +15,6 @@
   "apk_update_size": "",
   "apk_full_sha256": "2952bcf253b1e4885d0816006c6ad945afef921042844953e9297ccd1060c754",
   "apk_full_size": "132.6 MiB",
-  "notes": "0.9.3 汉化测试版 beta.9：移除陶瓦联机（陶瓦相关代码/预置程序/AGPL 许可/文档已归档本地，不随包分发；APK 不再含 daemon/AGPL；保留 Play with Friends）；targetSdk 回到 35（不再需要 targetSdk 28 取舍）；继续 Starling/Sunrise 双许可 + 三行 Required Notices、本 fork 贡献者署名、原创“中”标识、非官方/基于 Starling；beta.8 可经更新提示升级（build 65→66）。每个 Release 附完整源码与内置许可/声明。",
-  "generated_at": "2026-12-28T11:50:00Z"
+  "notes": "Starling 0.9.3 简体中文汉化测试版 · beta.9（移除陶瓦联机；保留 Play with Friends） — 陶瓦相关 Rust/Android/UI/HUD/启动器入口/Credits/预置 libterracotta_daemon.so/AGPL 许可/文档全部移除；APK 不再含陶瓦程序或 AGPL，不再需要 VPN/NoTun/targetSdk 28 取舍。 · 陶瓦相关代码、旧 JNI/VPN 试验、本地 VPN 测试包与文档已在本机归档（_work/archive_terracotta/），不随本包分发；回复“陶瓦联机”的更新包不再提供。 · 请使用「与好友一起玩」（Play with Friends）：上游自带的好友联机功能保留（sunrise.friends.*，游戏内多人/好友）。",
+  "generated_at": "2026-12-28T22:27:58Z"
 }
