@@ -16,5 +16,5 @@
   "apk_full_sha256": "f33fdbda245b31a38d9c6391b72b7aced1b775b8ad14cfc47c71747f152e06a5",
   "apk_full_size": "141.1 MiB",
   "notes": "Starling 0.9.3 简体中文汉化测试版 · beta.8（许可主体/身份修正；陶瓦联机目前不可用） — LICENSE = 上游当前 PolyForm Shield 1.0.0 + Starling Additional Terms 1.0（Required Notice: Copyright The Starling contributors；Licensor Line of Business: Starling；原文未改）。 · 新增 LICENSES/Sunrise-PolyForm-Shield.txt = 上游当前 Sunrise Additional Terms 1.0（Required Notice: Copyright The Sunrise contributors；用于 Sunrise 代码/同步部分；原文未改）。 · Horizon 早期代码 MIT（LICENSES/MIT-Horizon.txt）；LICENSING.md、THIRD_PARTY_NOTICES.md、LICENSES/IMPORTS、README.upstream.md 对齐上游当前版本。",
-  "generated_at": "2026-12-27T22:47:34Z"
+  "generated_at": "2026-12-28T06:32:26Z"
 }
